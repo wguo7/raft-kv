@@ -23,7 +23,7 @@ python3 scripts/mutation_test.py                            # does the harness c
 
 ## Results
 
-Measured on 2026-11-19 on one Apple M-series Mac: five node containers and the load generator in a 6-CPU Linux VM (colima, a Docker runtime for macOS), each node with its WAL on its own Docker volume. The gRPC and net/rpc runs ran back to back on the same cluster with `scripts/bench.sh`, 14:46 to 14:52. The only other container on the VM was an idle PostgreSQL database (0.00 to 0.16% CPU, logged before every step in `*-other-containers.txt`). The Mac's 1-minute load average was 5.8 to 7.1 on 12 cores (VM load was not recorded). Raw output is in `bench/results-2026-11-19/`. An earlier run that afternoon, with the same database container present, is in `bench/results-2026-11-19/shared-vm-first-run/`. The October numbers (net/rpc only) are in `results/`.
+Measured on 2026-11-19 on one Apple M-series Mac: five node containers and the load generator in a 6-CPU Linux VM (colima, a Docker runtime for macOS), each node with its WAL on its own Docker volume. The gRPC and net/rpc runs ran back to back on the same cluster with `scripts/bench.sh`, 14:46 to 14:52. The only other container on the VM was an idle PostgreSQL database (0.00 to 0.16% CPU, logged before every step in `*-other-containers.txt`). The Mac's 1-minute load average was 5.8 to 7.1 on 12 cores (VM load was not recorded). Raw output is in `bench/results-2026-11-19/`. The failover medians are computed from the per-trial times in `*-failover.json`; the printed summaries in `*-failover.txt` came from a version of the tool that reported the upper of the two middle values (238 and 229 ms), since fixed. An earlier run that afternoon, with the same database container present, is in `bench/results-2026-11-19/shared-vm-first-run/`. The October numbers (net/rpc only) are in `results/`.
 
 | Measurement | gRPC (default) | net/rpc (`-transport tcp`) |
 |---|---|---|
@@ -31,7 +31,7 @@ Measured on 2026-11-19 on one Apple M-series Mac: five node containers and the l
 | Write latency in those runs | p50 2.7 ms; p99 7.6 ms without an election, 13.5 ms with one; max 776 ms | p50 2.5 to 2.6 ms; p99 7.3 ms without an election, 13.4 to 16.2 ms with; max 877 ms |
 | New terms observed during those runs (elections) | 1 (run 1) | 5 (3 in run 1, 2 in run 3) |
 | Write throughput, 16 clients, one 20 s run | 14,755 writes/s, p50 1.02 ms (1 election, max 1.33 s) | 12,334 writes/s, p50 1.00 ms (2 elections, max 2.00 s) |
-| Leader killed with `docker kill`, 30 trials: kill to first committed write | min 191, median 238, p90 274, p95 285, max 309 ms; 28 of 30 under 300 ms | min 190, median 229, p90 286, p95 305, max 360 ms; 27 of 30 under 300 ms |
+| Leader killed with `docker kill`, 30 trials: kill to first committed write | min 191, median 237, p90 274, p95 285, max 309 ms; 28 of 30 under 300 ms | min 190, median 227, p90 286, p95 305, max 360 ms; 27 of 30 under 300 ms |
 
 | Other checks | Result |
 |---|---|

@@ -60,7 +60,7 @@ func main() {
 				under++
 			}
 		}
-		m := map[string]float64{"min": s[0], "p50": s[len(s)/2], "p90": s[int(0.9*float64(len(s)-1))], "p95": s[int(0.95*float64(len(s)-1))], "max": s[len(s)-1],
+		m := map[string]float64{"min": s[0], "p50": median(s), "p90": s[int(0.9*float64(len(s)-1))], "p95": s[int(0.95*float64(len(s)-1))], "max": s[len(s)-1],
 			"under_300ms": float64(under), "trials": float64(len(s))}
 		fmt.Printf("%s: min %.0f, median %.0f, p90 %.0f, p95 %.0f, max %.0f ms; %d of %d under 300 ms\n",
 			name, m["min"], m["p50"], m["p90"], m["p95"], m["max"], under, len(s))
@@ -170,3 +170,12 @@ func trial(addrs []string, container string) (restoreMs, gapMs float64) {
 }
 
 func ms(d time.Duration) float64 { return float64(d.Microseconds()) / 1000 }
+
+// median of a sorted slice; the mean of the two middle values for an even count.
+func median(s []float64) float64 {
+	n := len(s)
+	if n%2 == 1 {
+		return s[n/2]
+	}
+	return (s[n/2-1] + s[n/2]) / 2
+}
