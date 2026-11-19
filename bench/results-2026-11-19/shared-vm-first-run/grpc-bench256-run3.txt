@@ -1,0 +1,3 @@
+ Container raft-kv-bench-run-3e5a44acd346 Creating 
+ Container raft-kv-bench-run-3e5a44acd346 Created 
+clients=256 writes=1705548 errors=0 new_terms=0 in 20.0s: 85282 writes/s, p50 2.59 ms, p99 7.14 ms, max 67.54 ms

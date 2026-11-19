@@ -1,0 +1,1 @@
+node1-1  | 2026/11/19 20:46:37 node 1: raft (grpc) on :7000, http on :8080, 5 peers

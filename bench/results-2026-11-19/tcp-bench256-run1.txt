@@ -1,0 +1,3 @@
+ Container raft-kv-bench-run-51e8d70c9989 Creating 
+ Container raft-kv-bench-run-51e8d70c9989 Created 
+clients=256 writes=1336649 errors=0 new_terms=3 in 20.0s: 66839 writes/s, p50 2.55 ms, p99 16.23 ms, max 877.48 ms

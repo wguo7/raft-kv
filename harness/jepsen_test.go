@@ -43,8 +43,12 @@ func TestJepsen(t *testing.T) {
 		})
 	}
 	t.Cleanup(func() {
-		t.Logf("%d runs, %d client ops (%d with unknown outcome), %d elections, %d snapshots restored",
-			seeds, totalOps.Load(), unknown.Load(), elections.Load(), restored.Load())
+		wire := Wire
+		if wire == "" {
+			wire = "direct"
+		}
+		t.Logf("%d runs, %d client ops (%d with unknown outcome), %d elections, %d snapshots restored; wire %s, %d RPCs over gRPC",
+			seeds, totalOps.Load(), unknown.Load(), elections.Load(), restored.Load(), wire, GRPCCalls.Load())
 	})
 }
 

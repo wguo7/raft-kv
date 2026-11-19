@@ -1,0 +1,3 @@
+ Container raft-kv-bench-run-54c074b947f6 Creating 
+ Container raft-kv-bench-run-54c074b947f6 Created 
+clients=16 writes=277216 errors=0 new_terms=1 in 20.0s: 13858 writes/s, p50 1.04 ms, p99 2.15 ms, max 1063.21 ms

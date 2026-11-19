@@ -1,0 +1,1207 @@
+=== RUN   TestJepsen
+=== RUN   TestJepsen/seed=1
+=== PAUSE TestJepsen/seed=1
+=== RUN   TestJepsen/seed=2
+=== PAUSE TestJepsen/seed=2
+=== RUN   TestJepsen/seed=3
+=== PAUSE TestJepsen/seed=3
+=== RUN   TestJepsen/seed=4
+=== PAUSE TestJepsen/seed=4
+=== RUN   TestJepsen/seed=5
+=== PAUSE TestJepsen/seed=5
+=== RUN   TestJepsen/seed=6
+=== PAUSE TestJepsen/seed=6
+=== RUN   TestJepsen/seed=7
+=== PAUSE TestJepsen/seed=7
+=== RUN   TestJepsen/seed=8
+=== PAUSE TestJepsen/seed=8
+=== RUN   TestJepsen/seed=9
+=== PAUSE TestJepsen/seed=9
+=== RUN   TestJepsen/seed=10
+=== PAUSE TestJepsen/seed=10
+=== RUN   TestJepsen/seed=11
+=== PAUSE TestJepsen/seed=11
+=== RUN   TestJepsen/seed=12
+=== PAUSE TestJepsen/seed=12
+=== RUN   TestJepsen/seed=13
+=== PAUSE TestJepsen/seed=13
+=== RUN   TestJepsen/seed=14
+=== PAUSE TestJepsen/seed=14
+=== RUN   TestJepsen/seed=15
+=== PAUSE TestJepsen/seed=15
+=== RUN   TestJepsen/seed=16
+=== PAUSE TestJepsen/seed=16
+=== RUN   TestJepsen/seed=17
+=== PAUSE TestJepsen/seed=17
+=== RUN   TestJepsen/seed=18
+=== PAUSE TestJepsen/seed=18
+=== RUN   TestJepsen/seed=19
+=== PAUSE TestJepsen/seed=19
+=== RUN   TestJepsen/seed=20
+=== PAUSE TestJepsen/seed=20
+=== RUN   TestJepsen/seed=21
+=== PAUSE TestJepsen/seed=21
+=== RUN   TestJepsen/seed=22
+=== PAUSE TestJepsen/seed=22
+=== RUN   TestJepsen/seed=23
+=== PAUSE TestJepsen/seed=23
+=== RUN   TestJepsen/seed=24
+=== PAUSE TestJepsen/seed=24
+=== RUN   TestJepsen/seed=25
+=== PAUSE TestJepsen/seed=25
+=== RUN   TestJepsen/seed=26
+=== PAUSE TestJepsen/seed=26
+=== RUN   TestJepsen/seed=27
+=== PAUSE TestJepsen/seed=27
+=== RUN   TestJepsen/seed=28
+=== PAUSE TestJepsen/seed=28
+=== RUN   TestJepsen/seed=29
+=== PAUSE TestJepsen/seed=29
+=== RUN   TestJepsen/seed=30
+=== PAUSE TestJepsen/seed=30
+=== RUN   TestJepsen/seed=31
+=== PAUSE TestJepsen/seed=31
+=== RUN   TestJepsen/seed=32
+=== PAUSE TestJepsen/seed=32
+=== RUN   TestJepsen/seed=33
+=== PAUSE TestJepsen/seed=33
+=== RUN   TestJepsen/seed=34
+=== PAUSE TestJepsen/seed=34
+=== RUN   TestJepsen/seed=35
+=== PAUSE TestJepsen/seed=35
+=== RUN   TestJepsen/seed=36
+=== PAUSE TestJepsen/seed=36
+=== RUN   TestJepsen/seed=37
+=== PAUSE TestJepsen/seed=37
+=== RUN   TestJepsen/seed=38
+=== PAUSE TestJepsen/seed=38
+=== RUN   TestJepsen/seed=39
+=== PAUSE TestJepsen/seed=39
+=== RUN   TestJepsen/seed=40
+=== PAUSE TestJepsen/seed=40
+=== RUN   TestJepsen/seed=41
+=== PAUSE TestJepsen/seed=41
+=== RUN   TestJepsen/seed=42
+=== PAUSE TestJepsen/seed=42
+=== RUN   TestJepsen/seed=43
+=== PAUSE TestJepsen/seed=43
+=== RUN   TestJepsen/seed=44
+=== PAUSE TestJepsen/seed=44
+=== RUN   TestJepsen/seed=45
+=== PAUSE TestJepsen/seed=45
+=== RUN   TestJepsen/seed=46
+=== PAUSE TestJepsen/seed=46
+=== RUN   TestJepsen/seed=47
+=== PAUSE TestJepsen/seed=47
+=== RUN   TestJepsen/seed=48
+=== PAUSE TestJepsen/seed=48
+=== RUN   TestJepsen/seed=49
+=== PAUSE TestJepsen/seed=49
+=== RUN   TestJepsen/seed=50
+=== PAUSE TestJepsen/seed=50
+=== RUN   TestJepsen/seed=51
+=== PAUSE TestJepsen/seed=51
+=== RUN   TestJepsen/seed=52
+=== PAUSE TestJepsen/seed=52
+=== RUN   TestJepsen/seed=53
+=== PAUSE TestJepsen/seed=53
+=== RUN   TestJepsen/seed=54
+=== PAUSE TestJepsen/seed=54
+=== RUN   TestJepsen/seed=55
+=== PAUSE TestJepsen/seed=55
+=== RUN   TestJepsen/seed=56
+=== PAUSE TestJepsen/seed=56
+=== RUN   TestJepsen/seed=57
+=== PAUSE TestJepsen/seed=57
+=== RUN   TestJepsen/seed=58
+=== PAUSE TestJepsen/seed=58
+=== RUN   TestJepsen/seed=59
+=== PAUSE TestJepsen/seed=59
+=== RUN   TestJepsen/seed=60
+=== PAUSE TestJepsen/seed=60
+=== RUN   TestJepsen/seed=61
+=== PAUSE TestJepsen/seed=61
+=== RUN   TestJepsen/seed=62
+=== PAUSE TestJepsen/seed=62
+=== RUN   TestJepsen/seed=63
+=== PAUSE TestJepsen/seed=63
+=== RUN   TestJepsen/seed=64
+=== PAUSE TestJepsen/seed=64
+=== RUN   TestJepsen/seed=65
+=== PAUSE TestJepsen/seed=65
+=== RUN   TestJepsen/seed=66
+=== PAUSE TestJepsen/seed=66
+=== RUN   TestJepsen/seed=67
+=== PAUSE TestJepsen/seed=67
+=== RUN   TestJepsen/seed=68
+=== PAUSE TestJepsen/seed=68
+=== RUN   TestJepsen/seed=69
+=== PAUSE TestJepsen/seed=69
+=== RUN   TestJepsen/seed=70
+=== PAUSE TestJepsen/seed=70
+=== RUN   TestJepsen/seed=71
+=== PAUSE TestJepsen/seed=71
+=== RUN   TestJepsen/seed=72
+=== PAUSE TestJepsen/seed=72
+=== RUN   TestJepsen/seed=73
+=== PAUSE TestJepsen/seed=73
+=== RUN   TestJepsen/seed=74
+=== PAUSE TestJepsen/seed=74
+=== RUN   TestJepsen/seed=75
+=== PAUSE TestJepsen/seed=75
+=== RUN   TestJepsen/seed=76
+=== PAUSE TestJepsen/seed=76
+=== RUN   TestJepsen/seed=77
+=== PAUSE TestJepsen/seed=77
+=== RUN   TestJepsen/seed=78
+=== PAUSE TestJepsen/seed=78
+=== RUN   TestJepsen/seed=79
+=== PAUSE TestJepsen/seed=79
+=== RUN   TestJepsen/seed=80
+=== PAUSE TestJepsen/seed=80
+=== RUN   TestJepsen/seed=81
+=== PAUSE TestJepsen/seed=81
+=== RUN   TestJepsen/seed=82
+=== PAUSE TestJepsen/seed=82
+=== RUN   TestJepsen/seed=83
+=== PAUSE TestJepsen/seed=83
+=== RUN   TestJepsen/seed=84
+=== PAUSE TestJepsen/seed=84
+=== RUN   TestJepsen/seed=85
+=== PAUSE TestJepsen/seed=85
+=== RUN   TestJepsen/seed=86
+=== PAUSE TestJepsen/seed=86
+=== RUN   TestJepsen/seed=87
+=== PAUSE TestJepsen/seed=87
+=== RUN   TestJepsen/seed=88
+=== PAUSE TestJepsen/seed=88
+=== RUN   TestJepsen/seed=89
+=== PAUSE TestJepsen/seed=89
+=== RUN   TestJepsen/seed=90
+=== PAUSE TestJepsen/seed=90
+=== RUN   TestJepsen/seed=91
+=== PAUSE TestJepsen/seed=91
+=== RUN   TestJepsen/seed=92
+=== PAUSE TestJepsen/seed=92
+=== RUN   TestJepsen/seed=93
+=== PAUSE TestJepsen/seed=93
+=== RUN   TestJepsen/seed=94
+=== PAUSE TestJepsen/seed=94
+=== RUN   TestJepsen/seed=95
+=== PAUSE TestJepsen/seed=95
+=== RUN   TestJepsen/seed=96
+=== PAUSE TestJepsen/seed=96
+=== RUN   TestJepsen/seed=97
+=== PAUSE TestJepsen/seed=97
+=== RUN   TestJepsen/seed=98
+=== PAUSE TestJepsen/seed=98
+=== RUN   TestJepsen/seed=99
+=== PAUSE TestJepsen/seed=99
+=== RUN   TestJepsen/seed=100
+=== PAUSE TestJepsen/seed=100
+=== RUN   TestJepsen/seed=101
+=== PAUSE TestJepsen/seed=101
+=== RUN   TestJepsen/seed=102
+=== PAUSE TestJepsen/seed=102
+=== RUN   TestJepsen/seed=103
+=== PAUSE TestJepsen/seed=103
+=== RUN   TestJepsen/seed=104
+=== PAUSE TestJepsen/seed=104
+=== RUN   TestJepsen/seed=105
+=== PAUSE TestJepsen/seed=105
+=== RUN   TestJepsen/seed=106
+=== PAUSE TestJepsen/seed=106
+=== RUN   TestJepsen/seed=107
+=== PAUSE TestJepsen/seed=107
+=== RUN   TestJepsen/seed=108
+=== PAUSE TestJepsen/seed=108
+=== RUN   TestJepsen/seed=109
+=== PAUSE TestJepsen/seed=109
+=== RUN   TestJepsen/seed=110
+=== PAUSE TestJepsen/seed=110
+=== RUN   TestJepsen/seed=111
+=== PAUSE TestJepsen/seed=111
+=== RUN   TestJepsen/seed=112
+=== PAUSE TestJepsen/seed=112
+=== RUN   TestJepsen/seed=113
+=== PAUSE TestJepsen/seed=113
+=== RUN   TestJepsen/seed=114
+=== PAUSE TestJepsen/seed=114
+=== RUN   TestJepsen/seed=115
+=== PAUSE TestJepsen/seed=115
+=== RUN   TestJepsen/seed=116
+=== PAUSE TestJepsen/seed=116
+=== RUN   TestJepsen/seed=117
+=== PAUSE TestJepsen/seed=117
+=== RUN   TestJepsen/seed=118
+=== PAUSE TestJepsen/seed=118
+=== RUN   TestJepsen/seed=119
+=== PAUSE TestJepsen/seed=119
+=== RUN   TestJepsen/seed=120
+=== PAUSE TestJepsen/seed=120
+=== RUN   TestJepsen/seed=121
+=== PAUSE TestJepsen/seed=121
+=== RUN   TestJepsen/seed=122
+=== PAUSE TestJepsen/seed=122
+=== RUN   TestJepsen/seed=123
+=== PAUSE TestJepsen/seed=123
+=== RUN   TestJepsen/seed=124
+=== PAUSE TestJepsen/seed=124
+=== RUN   TestJepsen/seed=125
+=== PAUSE TestJepsen/seed=125
+=== RUN   TestJepsen/seed=126
+=== PAUSE TestJepsen/seed=126
+=== RUN   TestJepsen/seed=127
+=== PAUSE TestJepsen/seed=127
+=== RUN   TestJepsen/seed=128
+=== PAUSE TestJepsen/seed=128
+=== RUN   TestJepsen/seed=129
+=== PAUSE TestJepsen/seed=129
+=== RUN   TestJepsen/seed=130
+=== PAUSE TestJepsen/seed=130
+=== RUN   TestJepsen/seed=131
+=== PAUSE TestJepsen/seed=131
+=== RUN   TestJepsen/seed=132
+=== PAUSE TestJepsen/seed=132
+=== RUN   TestJepsen/seed=133
+=== PAUSE TestJepsen/seed=133
+=== RUN   TestJepsen/seed=134
+=== PAUSE TestJepsen/seed=134
+=== RUN   TestJepsen/seed=135
+=== PAUSE TestJepsen/seed=135
+=== RUN   TestJepsen/seed=136
+=== PAUSE TestJepsen/seed=136
+=== RUN   TestJepsen/seed=137
+=== PAUSE TestJepsen/seed=137
+=== RUN   TestJepsen/seed=138
+=== PAUSE TestJepsen/seed=138
+=== RUN   TestJepsen/seed=139
+=== PAUSE TestJepsen/seed=139
+=== RUN   TestJepsen/seed=140
+=== PAUSE TestJepsen/seed=140
+=== RUN   TestJepsen/seed=141
+=== PAUSE TestJepsen/seed=141
+=== RUN   TestJepsen/seed=142
+=== PAUSE TestJepsen/seed=142
+=== RUN   TestJepsen/seed=143
+=== PAUSE TestJepsen/seed=143
+=== RUN   TestJepsen/seed=144
+=== PAUSE TestJepsen/seed=144
+=== RUN   TestJepsen/seed=145
+=== PAUSE TestJepsen/seed=145
+=== RUN   TestJepsen/seed=146
+=== PAUSE TestJepsen/seed=146
+=== RUN   TestJepsen/seed=147
+=== PAUSE TestJepsen/seed=147
+=== RUN   TestJepsen/seed=148
+=== PAUSE TestJepsen/seed=148
+=== RUN   TestJepsen/seed=149
+=== PAUSE TestJepsen/seed=149
+=== RUN   TestJepsen/seed=150
+=== PAUSE TestJepsen/seed=150
+=== RUN   TestJepsen/seed=151
+=== PAUSE TestJepsen/seed=151
+=== RUN   TestJepsen/seed=152
+=== PAUSE TestJepsen/seed=152
+=== RUN   TestJepsen/seed=153
+=== PAUSE TestJepsen/seed=153
+=== RUN   TestJepsen/seed=154
+=== PAUSE TestJepsen/seed=154
+=== RUN   TestJepsen/seed=155
+=== PAUSE TestJepsen/seed=155
+=== RUN   TestJepsen/seed=156
+=== PAUSE TestJepsen/seed=156
+=== RUN   TestJepsen/seed=157
+=== PAUSE TestJepsen/seed=157
+=== RUN   TestJepsen/seed=158
+=== PAUSE TestJepsen/seed=158
+=== RUN   TestJepsen/seed=159
+=== PAUSE TestJepsen/seed=159
+=== RUN   TestJepsen/seed=160
+=== PAUSE TestJepsen/seed=160
+=== RUN   TestJepsen/seed=161
+=== PAUSE TestJepsen/seed=161
+=== RUN   TestJepsen/seed=162
+=== PAUSE TestJepsen/seed=162
+=== RUN   TestJepsen/seed=163
+=== PAUSE TestJepsen/seed=163
+=== RUN   TestJepsen/seed=164
+=== PAUSE TestJepsen/seed=164
+=== RUN   TestJepsen/seed=165
+=== PAUSE TestJepsen/seed=165
+=== RUN   TestJepsen/seed=166
+=== PAUSE TestJepsen/seed=166
+=== RUN   TestJepsen/seed=167
+=== PAUSE TestJepsen/seed=167
+=== RUN   TestJepsen/seed=168
+=== PAUSE TestJepsen/seed=168
+=== RUN   TestJepsen/seed=169
+=== PAUSE TestJepsen/seed=169
+=== RUN   TestJepsen/seed=170
+=== PAUSE TestJepsen/seed=170
+=== RUN   TestJepsen/seed=171
+=== PAUSE TestJepsen/seed=171
+=== RUN   TestJepsen/seed=172
+=== PAUSE TestJepsen/seed=172
+=== RUN   TestJepsen/seed=173
+=== PAUSE TestJepsen/seed=173
+=== RUN   TestJepsen/seed=174
+=== PAUSE TestJepsen/seed=174
+=== RUN   TestJepsen/seed=175
+=== PAUSE TestJepsen/seed=175
+=== RUN   TestJepsen/seed=176
+=== PAUSE TestJepsen/seed=176
+=== RUN   TestJepsen/seed=177
+=== PAUSE TestJepsen/seed=177
+=== RUN   TestJepsen/seed=178
+=== PAUSE TestJepsen/seed=178
+=== RUN   TestJepsen/seed=179
+=== PAUSE TestJepsen/seed=179
+=== RUN   TestJepsen/seed=180
+=== PAUSE TestJepsen/seed=180
+=== RUN   TestJepsen/seed=181
+=== PAUSE TestJepsen/seed=181
+=== RUN   TestJepsen/seed=182
+=== PAUSE TestJepsen/seed=182
+=== RUN   TestJepsen/seed=183
+=== PAUSE TestJepsen/seed=183
+=== RUN   TestJepsen/seed=184
+=== PAUSE TestJepsen/seed=184
+=== RUN   TestJepsen/seed=185
+=== PAUSE TestJepsen/seed=185
+=== RUN   TestJepsen/seed=186
+=== PAUSE TestJepsen/seed=186
+=== RUN   TestJepsen/seed=187
+=== PAUSE TestJepsen/seed=187
+=== RUN   TestJepsen/seed=188
+=== PAUSE TestJepsen/seed=188
+=== RUN   TestJepsen/seed=189
+=== PAUSE TestJepsen/seed=189
+=== RUN   TestJepsen/seed=190
+=== PAUSE TestJepsen/seed=190
+=== RUN   TestJepsen/seed=191
+=== PAUSE TestJepsen/seed=191
+=== RUN   TestJepsen/seed=192
+=== PAUSE TestJepsen/seed=192
+=== RUN   TestJepsen/seed=193
+=== PAUSE TestJepsen/seed=193
+=== RUN   TestJepsen/seed=194
+=== PAUSE TestJepsen/seed=194
+=== RUN   TestJepsen/seed=195
+=== PAUSE TestJepsen/seed=195
+=== RUN   TestJepsen/seed=196
+=== PAUSE TestJepsen/seed=196
+=== RUN   TestJepsen/seed=197
+=== PAUSE TestJepsen/seed=197
+=== RUN   TestJepsen/seed=198
+=== PAUSE TestJepsen/seed=198
+=== RUN   TestJepsen/seed=199
+=== PAUSE TestJepsen/seed=199
+=== RUN   TestJepsen/seed=200
+=== PAUSE TestJepsen/seed=200
+=== RUN   TestJepsen/seed=201
+=== PAUSE TestJepsen/seed=201
+=== RUN   TestJepsen/seed=202
+=== PAUSE TestJepsen/seed=202
+=== RUN   TestJepsen/seed=203
+=== PAUSE TestJepsen/seed=203
+=== RUN   TestJepsen/seed=204
+=== PAUSE TestJepsen/seed=204
+=== RUN   TestJepsen/seed=205
+=== PAUSE TestJepsen/seed=205
+=== RUN   TestJepsen/seed=206
+=== PAUSE TestJepsen/seed=206
+=== RUN   TestJepsen/seed=207
+=== PAUSE TestJepsen/seed=207
+=== RUN   TestJepsen/seed=208
+=== PAUSE TestJepsen/seed=208
+=== RUN   TestJepsen/seed=209
+=== PAUSE TestJepsen/seed=209
+=== RUN   TestJepsen/seed=210
+=== PAUSE TestJepsen/seed=210
+=== RUN   TestJepsen/seed=211
+=== PAUSE TestJepsen/seed=211
+=== RUN   TestJepsen/seed=212
+=== PAUSE TestJepsen/seed=212
+=== RUN   TestJepsen/seed=213
+=== PAUSE TestJepsen/seed=213
+=== RUN   TestJepsen/seed=214
+=== PAUSE TestJepsen/seed=214
+=== RUN   TestJepsen/seed=215
+=== PAUSE TestJepsen/seed=215
+=== RUN   TestJepsen/seed=216
+=== PAUSE TestJepsen/seed=216
+=== RUN   TestJepsen/seed=217
+=== PAUSE TestJepsen/seed=217
+=== RUN   TestJepsen/seed=218
+=== PAUSE TestJepsen/seed=218
+=== RUN   TestJepsen/seed=219
+=== PAUSE TestJepsen/seed=219
+=== RUN   TestJepsen/seed=220
+=== PAUSE TestJepsen/seed=220
+=== RUN   TestJepsen/seed=221
+=== PAUSE TestJepsen/seed=221
+=== RUN   TestJepsen/seed=222
+=== PAUSE TestJepsen/seed=222
+=== RUN   TestJepsen/seed=223
+=== PAUSE TestJepsen/seed=223
+=== RUN   TestJepsen/seed=224
+=== PAUSE TestJepsen/seed=224
+=== RUN   TestJepsen/seed=225
+=== PAUSE TestJepsen/seed=225
+=== RUN   TestJepsen/seed=226
+=== PAUSE TestJepsen/seed=226
+=== RUN   TestJepsen/seed=227
+=== PAUSE TestJepsen/seed=227
+=== RUN   TestJepsen/seed=228
+=== PAUSE TestJepsen/seed=228
+=== RUN   TestJepsen/seed=229
+=== PAUSE TestJepsen/seed=229
+=== RUN   TestJepsen/seed=230
+=== PAUSE TestJepsen/seed=230
+=== RUN   TestJepsen/seed=231
+=== PAUSE TestJepsen/seed=231
+=== RUN   TestJepsen/seed=232
+=== PAUSE TestJepsen/seed=232
+=== RUN   TestJepsen/seed=233
+=== PAUSE TestJepsen/seed=233
+=== RUN   TestJepsen/seed=234
+=== PAUSE TestJepsen/seed=234
+=== RUN   TestJepsen/seed=235
+=== PAUSE TestJepsen/seed=235
+=== RUN   TestJepsen/seed=236
+=== PAUSE TestJepsen/seed=236
+=== RUN   TestJepsen/seed=237
+=== PAUSE TestJepsen/seed=237
+=== RUN   TestJepsen/seed=238
+=== PAUSE TestJepsen/seed=238
+=== RUN   TestJepsen/seed=239
+=== PAUSE TestJepsen/seed=239
+=== RUN   TestJepsen/seed=240
+=== PAUSE TestJepsen/seed=240
+=== RUN   TestJepsen/seed=241
+=== PAUSE TestJepsen/seed=241
+=== RUN   TestJepsen/seed=242
+=== PAUSE TestJepsen/seed=242
+=== RUN   TestJepsen/seed=243
+=== PAUSE TestJepsen/seed=243
+=== RUN   TestJepsen/seed=244
+=== PAUSE TestJepsen/seed=244
+=== RUN   TestJepsen/seed=245
+=== PAUSE TestJepsen/seed=245
+=== RUN   TestJepsen/seed=246
+=== PAUSE TestJepsen/seed=246
+=== RUN   TestJepsen/seed=247
+=== PAUSE TestJepsen/seed=247
+=== RUN   TestJepsen/seed=248
+=== PAUSE TestJepsen/seed=248
+=== RUN   TestJepsen/seed=249
+=== PAUSE TestJepsen/seed=249
+=== RUN   TestJepsen/seed=250
+=== PAUSE TestJepsen/seed=250
+=== RUN   TestJepsen/seed=251
+=== PAUSE TestJepsen/seed=251
+=== RUN   TestJepsen/seed=252
+=== PAUSE TestJepsen/seed=252
+=== RUN   TestJepsen/seed=253
+=== PAUSE TestJepsen/seed=253
+=== RUN   TestJepsen/seed=254
+=== PAUSE TestJepsen/seed=254
+=== RUN   TestJepsen/seed=255
+=== PAUSE TestJepsen/seed=255
+=== RUN   TestJepsen/seed=256
+=== PAUSE TestJepsen/seed=256
+=== RUN   TestJepsen/seed=257
+=== PAUSE TestJepsen/seed=257
+=== RUN   TestJepsen/seed=258
+=== PAUSE TestJepsen/seed=258
+=== RUN   TestJepsen/seed=259
+=== PAUSE TestJepsen/seed=259
+=== RUN   TestJepsen/seed=260
+=== PAUSE TestJepsen/seed=260
+=== RUN   TestJepsen/seed=261
+=== PAUSE TestJepsen/seed=261
+=== RUN   TestJepsen/seed=262
+=== PAUSE TestJepsen/seed=262
+=== RUN   TestJepsen/seed=263
+=== PAUSE TestJepsen/seed=263
+=== RUN   TestJepsen/seed=264
+=== PAUSE TestJepsen/seed=264
+=== RUN   TestJepsen/seed=265
+=== PAUSE TestJepsen/seed=265
+=== RUN   TestJepsen/seed=266
+=== PAUSE TestJepsen/seed=266
+=== RUN   TestJepsen/seed=267
+=== PAUSE TestJepsen/seed=267
+=== RUN   TestJepsen/seed=268
+=== PAUSE TestJepsen/seed=268
+=== RUN   TestJepsen/seed=269
+=== PAUSE TestJepsen/seed=269
+=== RUN   TestJepsen/seed=270
+=== PAUSE TestJepsen/seed=270
+=== RUN   TestJepsen/seed=271
+=== PAUSE TestJepsen/seed=271
+=== RUN   TestJepsen/seed=272
+=== PAUSE TestJepsen/seed=272
+=== RUN   TestJepsen/seed=273
+=== PAUSE TestJepsen/seed=273
+=== RUN   TestJepsen/seed=274
+=== PAUSE TestJepsen/seed=274
+=== RUN   TestJepsen/seed=275
+=== PAUSE TestJepsen/seed=275
+=== RUN   TestJepsen/seed=276
+=== PAUSE TestJepsen/seed=276
+=== RUN   TestJepsen/seed=277
+=== PAUSE TestJepsen/seed=277
+=== RUN   TestJepsen/seed=278
+=== PAUSE TestJepsen/seed=278
+=== RUN   TestJepsen/seed=279
+=== PAUSE TestJepsen/seed=279
+=== RUN   TestJepsen/seed=280
+=== PAUSE TestJepsen/seed=280
+=== RUN   TestJepsen/seed=281
+=== PAUSE TestJepsen/seed=281
+=== RUN   TestJepsen/seed=282
+=== PAUSE TestJepsen/seed=282
+=== RUN   TestJepsen/seed=283
+=== PAUSE TestJepsen/seed=283
+=== RUN   TestJepsen/seed=284
+=== PAUSE TestJepsen/seed=284
+=== RUN   TestJepsen/seed=285
+=== PAUSE TestJepsen/seed=285
+=== RUN   TestJepsen/seed=286
+=== PAUSE TestJepsen/seed=286
+=== RUN   TestJepsen/seed=287
+=== PAUSE TestJepsen/seed=287
+=== RUN   TestJepsen/seed=288
+=== PAUSE TestJepsen/seed=288
+=== RUN   TestJepsen/seed=289
+=== PAUSE TestJepsen/seed=289
+=== RUN   TestJepsen/seed=290
+=== PAUSE TestJepsen/seed=290
+=== RUN   TestJepsen/seed=291
+=== PAUSE TestJepsen/seed=291
+=== RUN   TestJepsen/seed=292
+=== PAUSE TestJepsen/seed=292
+=== RUN   TestJepsen/seed=293
+=== PAUSE TestJepsen/seed=293
+=== RUN   TestJepsen/seed=294
+=== PAUSE TestJepsen/seed=294
+=== RUN   TestJepsen/seed=295
+=== PAUSE TestJepsen/seed=295
+=== RUN   TestJepsen/seed=296
+=== PAUSE TestJepsen/seed=296
+=== RUN   TestJepsen/seed=297
+=== PAUSE TestJepsen/seed=297
+=== RUN   TestJepsen/seed=298
+=== PAUSE TestJepsen/seed=298
+=== RUN   TestJepsen/seed=299
+=== PAUSE TestJepsen/seed=299
+=== RUN   TestJepsen/seed=300
+=== PAUSE TestJepsen/seed=300
+=== CONT  TestJepsen/seed=215
+=== CONT  TestJepsen/seed=1
+=== CONT  TestJepsen/seed=214
+=== CONT  TestJepsen/seed=213
+=== CONT  TestJepsen/seed=212
+=== CONT  TestJepsen/seed=211
+=== CONT  TestJepsen/seed=210
+=== CONT  TestJepsen/seed=209
+=== CONT  TestJepsen/seed=208
+=== CONT  TestJepsen/seed=207
+=== CONT  TestJepsen/seed=206
+=== CONT  TestJepsen/seed=205
+=== CONT  TestJepsen/seed=204
+=== CONT  TestJepsen/seed=203
+=== CONT  TestJepsen/seed=202
+=== CONT  TestJepsen/seed=201
+=== CONT  TestJepsen/seed=200
+=== CONT  TestJepsen/seed=199
+=== CONT  TestJepsen/seed=198
+=== CONT  TestJepsen/seed=197
+=== CONT  TestJepsen/seed=196
+=== CONT  TestJepsen/seed=195
+=== CONT  TestJepsen/seed=194
+=== CONT  TestJepsen/seed=193
+=== CONT  TestJepsen/seed=192
+=== CONT  TestJepsen/seed=191
+=== CONT  TestJepsen/seed=190
+=== CONT  TestJepsen/seed=189
+=== CONT  TestJepsen/seed=188
+=== CONT  TestJepsen/seed=187
+=== CONT  TestJepsen/seed=186
+=== CONT  TestJepsen/seed=185
+=== CONT  TestJepsen/seed=184
+=== CONT  TestJepsen/seed=183
+=== CONT  TestJepsen/seed=182
+=== CONT  TestJepsen/seed=181
+=== CONT  TestJepsen/seed=180
+=== CONT  TestJepsen/seed=179
+=== CONT  TestJepsen/seed=178
+=== CONT  TestJepsen/seed=177
+=== CONT  TestJepsen/seed=176
+=== CONT  TestJepsen/seed=88
+=== CONT  TestJepsen/seed=87
+=== CONT  TestJepsen/seed=86
+=== CONT  TestJepsen/seed=85
+=== CONT  TestJepsen/seed=84
+=== CONT  TestJepsen/seed=83
+=== CONT  TestJepsen/seed=82
+=== CONT  TestJepsen/seed=81
+=== CONT  TestJepsen/seed=80
+=== CONT  TestJepsen/seed=79
+=== CONT  TestJepsen/seed=78
+=== CONT  TestJepsen/seed=77
+=== CONT  TestJepsen/seed=76
+=== CONT  TestJepsen/seed=75
+=== CONT  TestJepsen/seed=74
+=== CONT  TestJepsen/seed=73
+=== CONT  TestJepsen/seed=72
+=== CONT  TestJepsen/seed=71
+=== CONT  TestJepsen/seed=70
+=== CONT  TestJepsen/seed=69
+=== CONT  TestJepsen/seed=68
+=== CONT  TestJepsen/seed=67
+=== CONT  TestJepsen/seed=66
+=== CONT  TestJepsen/seed=65
+=== CONT  TestJepsen/seed=64
+=== CONT  TestJepsen/seed=63
+=== CONT  TestJepsen/seed=62
+=== CONT  TestJepsen/seed=61
+=== CONT  TestJepsen/seed=60
+=== CONT  TestJepsen/seed=59
+=== CONT  TestJepsen/seed=58
+=== CONT  TestJepsen/seed=57
+=== CONT  TestJepsen/seed=56
+=== CONT  TestJepsen/seed=55
+=== CONT  TestJepsen/seed=54
+=== CONT  TestJepsen/seed=53
+=== CONT  TestJepsen/seed=52
+=== CONT  TestJepsen/seed=51
+=== CONT  TestJepsen/seed=50
+=== CONT  TestJepsen/seed=49
+=== CONT  TestJepsen/seed=48
+=== CONT  TestJepsen/seed=47
+=== CONT  TestJepsen/seed=46
+=== CONT  TestJepsen/seed=45
+=== CONT  TestJepsen/seed=44
+=== CONT  TestJepsen/seed=43
+=== CONT  TestJepsen/seed=42
+=== CONT  TestJepsen/seed=41
+=== CONT  TestJepsen/seed=40
+=== CONT  TestJepsen/seed=39
+=== CONT  TestJepsen/seed=38
+=== CONT  TestJepsen/seed=37
+=== CONT  TestJepsen/seed=36
+=== CONT  TestJepsen/seed=35
+=== CONT  TestJepsen/seed=34
+=== CONT  TestJepsen/seed=33
+=== CONT  TestJepsen/seed=32
+=== CONT  TestJepsen/seed=31
+=== CONT  TestJepsen/seed=30
+=== CONT  TestJepsen/seed=29
+=== CONT  TestJepsen/seed=28
+=== CONT  TestJepsen/seed=27
+=== CONT  TestJepsen/seed=26
+=== CONT  TestJepsen/seed=25
+=== CONT  TestJepsen/seed=24
+=== CONT  TestJepsen/seed=23
+=== CONT  TestJepsen/seed=22
+=== CONT  TestJepsen/seed=21
+=== CONT  TestJepsen/seed=20
+=== CONT  TestJepsen/seed=19
+=== CONT  TestJepsen/seed=18
+=== CONT  TestJepsen/seed=17
+=== CONT  TestJepsen/seed=16
+=== CONT  TestJepsen/seed=15
+=== CONT  TestJepsen/seed=14
+=== CONT  TestJepsen/seed=13
+=== CONT  TestJepsen/seed=12
+=== CONT  TestJepsen/seed=11
+=== CONT  TestJepsen/seed=10
+=== CONT  TestJepsen/seed=9
+=== CONT  TestJepsen/seed=8
+=== CONT  TestJepsen/seed=7
+=== CONT  TestJepsen/seed=6
+=== CONT  TestJepsen/seed=5
+=== CONT  TestJepsen/seed=4
+=== CONT  TestJepsen/seed=3
+=== CONT  TestJepsen/seed=2
+=== CONT  TestJepsen/seed=133
+=== CONT  TestJepsen/seed=175
+=== CONT  TestJepsen/seed=174
+=== CONT  TestJepsen/seed=173
+=== CONT  TestJepsen/seed=172
+=== CONT  TestJepsen/seed=171
+=== CONT  TestJepsen/seed=170
+=== CONT  TestJepsen/seed=169
+=== CONT  TestJepsen/seed=168
+=== CONT  TestJepsen/seed=167
+=== CONT  TestJepsen/seed=166
+=== CONT  TestJepsen/seed=165
+=== CONT  TestJepsen/seed=164
+=== CONT  TestJepsen/seed=163
+=== CONT  TestJepsen/seed=162
+=== CONT  TestJepsen/seed=161
+=== CONT  TestJepsen/seed=160
+=== CONT  TestJepsen/seed=159
+=== CONT  TestJepsen/seed=158
+=== CONT  TestJepsen/seed=157
+=== CONT  TestJepsen/seed=156
+=== CONT  TestJepsen/seed=155
+=== CONT  TestJepsen/seed=154
+=== CONT  TestJepsen/seed=153
+=== CONT  TestJepsen/seed=152
+=== CONT  TestJepsen/seed=151
+=== CONT  TestJepsen/seed=150
+=== CONT  TestJepsen/seed=149
+=== CONT  TestJepsen/seed=148
+=== CONT  TestJepsen/seed=147
+=== CONT  TestJepsen/seed=146
+=== CONT  TestJepsen/seed=145
+=== CONT  TestJepsen/seed=144
+=== CONT  TestJepsen/seed=143
+=== CONT  TestJepsen/seed=142
+=== CONT  TestJepsen/seed=141
+=== CONT  TestJepsen/seed=140
+=== CONT  TestJepsen/seed=139
+=== CONT  TestJepsen/seed=138
+=== CONT  TestJepsen/seed=137
+=== CONT  TestJepsen/seed=136
+=== CONT  TestJepsen/seed=135
+=== CONT  TestJepsen/seed=134
+=== CONT  TestJepsen/seed=111
+=== CONT  TestJepsen/seed=132
+=== CONT  TestJepsen/seed=131
+=== CONT  TestJepsen/seed=130
+=== CONT  TestJepsen/seed=129
+=== CONT  TestJepsen/seed=128
+=== CONT  TestJepsen/seed=127
+=== CONT  TestJepsen/seed=126
+=== CONT  TestJepsen/seed=125
+=== CONT  TestJepsen/seed=124
+=== CONT  TestJepsen/seed=123
+=== CONT  TestJepsen/seed=122
+=== CONT  TestJepsen/seed=121
+=== CONT  TestJepsen/seed=120
+=== CONT  TestJepsen/seed=119
+=== CONT  TestJepsen/seed=118
+=== CONT  TestJepsen/seed=117
+=== CONT  TestJepsen/seed=116
+=== CONT  TestJepsen/seed=115
+=== CONT  TestJepsen/seed=114
+=== CONT  TestJepsen/seed=113
+=== CONT  TestJepsen/seed=112
+=== CONT  TestJepsen/seed=100
+=== CONT  TestJepsen/seed=110
+=== CONT  TestJepsen/seed=109
+=== CONT  TestJepsen/seed=108
+=== CONT  TestJepsen/seed=107
+=== CONT  TestJepsen/seed=106
+=== CONT  TestJepsen/seed=105
+=== CONT  TestJepsen/seed=104
+=== CONT  TestJepsen/seed=103
+=== CONT  TestJepsen/seed=102
+=== CONT  TestJepsen/seed=101
+=== CONT  TestJepsen/seed=95
+=== CONT  TestJepsen/seed=99
+=== CONT  TestJepsen/seed=98
+=== CONT  TestJepsen/seed=97
+=== CONT  TestJepsen/seed=96
+=== CONT  TestJepsen/seed=258
+=== CONT  TestJepsen/seed=300
+=== CONT  TestJepsen/seed=299
+=== CONT  TestJepsen/seed=298
+=== CONT  TestJepsen/seed=297
+=== CONT  TestJepsen/seed=296
+=== CONT  TestJepsen/seed=295
+=== CONT  TestJepsen/seed=294
+=== CONT  TestJepsen/seed=293
+=== CONT  TestJepsen/seed=292
+=== CONT  TestJepsen/seed=291
+=== CONT  TestJepsen/seed=290
+=== CONT  TestJepsen/seed=289
+=== CONT  TestJepsen/seed=288
+=== CONT  TestJepsen/seed=287
+=== CONT  TestJepsen/seed=286
+=== CONT  TestJepsen/seed=285
+=== CONT  TestJepsen/seed=284
+=== CONT  TestJepsen/seed=283
+=== CONT  TestJepsen/seed=282
+=== CONT  TestJepsen/seed=281
+=== CONT  TestJepsen/seed=280
+=== CONT  TestJepsen/seed=279
+=== CONT  TestJepsen/seed=278
+=== CONT  TestJepsen/seed=277
+=== CONT  TestJepsen/seed=276
+=== CONT  TestJepsen/seed=275
+=== CONT  TestJepsen/seed=274
+=== CONT  TestJepsen/seed=273
+=== CONT  TestJepsen/seed=272
+=== CONT  TestJepsen/seed=271
+=== CONT  TestJepsen/seed=270
+=== CONT  TestJepsen/seed=269
+=== CONT  TestJepsen/seed=268
+=== CONT  TestJepsen/seed=267
+=== CONT  TestJepsen/seed=266
+=== CONT  TestJepsen/seed=265
+=== CONT  TestJepsen/seed=264
+=== CONT  TestJepsen/seed=263
+=== CONT  TestJepsen/seed=262
+=== CONT  TestJepsen/seed=261
+=== CONT  TestJepsen/seed=260
+=== CONT  TestJepsen/seed=259
+=== CONT  TestJepsen/seed=92
+=== CONT  TestJepsen/seed=94
+=== CONT  TestJepsen/seed=93
+=== CONT  TestJepsen/seed=91
+=== CONT  TestJepsen/seed=90
+=== CONT  TestJepsen/seed=237
+=== CONT  TestJepsen/seed=257
+=== CONT  TestJepsen/seed=256
+=== CONT  TestJepsen/seed=255
+=== CONT  TestJepsen/seed=254
+=== CONT  TestJepsen/seed=253
+=== CONT  TestJepsen/seed=252
+=== CONT  TestJepsen/seed=251
+=== CONT  TestJepsen/seed=250
+=== CONT  TestJepsen/seed=249
+=== CONT  TestJepsen/seed=248
+=== CONT  TestJepsen/seed=247
+=== CONT  TestJepsen/seed=246
+=== CONT  TestJepsen/seed=245
+=== CONT  TestJepsen/seed=244
+=== CONT  TestJepsen/seed=243
+=== CONT  TestJepsen/seed=242
+=== CONT  TestJepsen/seed=241
+=== CONT  TestJepsen/seed=240
+=== CONT  TestJepsen/seed=239
+=== CONT  TestJepsen/seed=238
+=== CONT  TestJepsen/seed=226
+=== CONT  TestJepsen/seed=236
+=== CONT  TestJepsen/seed=235
+=== CONT  TestJepsen/seed=234
+=== CONT  TestJepsen/seed=233
+=== CONT  TestJepsen/seed=232
+=== CONT  TestJepsen/seed=231
+=== CONT  TestJepsen/seed=230
+=== CONT  TestJepsen/seed=229
+=== CONT  TestJepsen/seed=228
+=== CONT  TestJepsen/seed=227
+=== CONT  TestJepsen/seed=221
+=== CONT  TestJepsen/seed=225
+=== CONT  TestJepsen/seed=224
+=== CONT  TestJepsen/seed=223
+=== CONT  TestJepsen/seed=222
+=== CONT  TestJepsen/seed=218
+=== CONT  TestJepsen/seed=220
+=== CONT  TestJepsen/seed=219
+=== CONT  TestJepsen/seed=217
+=== CONT  TestJepsen/seed=216
+=== CONT  TestJepsen/seed=89
+=== NAME  TestJepsen
+    jepsen_test.go:50: 300 runs, 3687864 client ops (131 with unknown outcome), 1604 elections, 13738 snapshots restored; wire grpc, 4852969 RPCs over gRPC
+--- PASS: TestJepsen (0.00s)
+    --- PASS: TestJepsen/seed=215 (3.08s)
+    --- PASS: TestJepsen/seed=1 (3.12s)
+    --- PASS: TestJepsen/seed=205 (3.24s)
+    --- PASS: TestJepsen/seed=214 (3.26s)
+    --- PASS: TestJepsen/seed=213 (3.27s)
+    --- PASS: TestJepsen/seed=212 (3.28s)
+    --- PASS: TestJepsen/seed=206 (3.30s)
+    --- PASS: TestJepsen/seed=207 (3.38s)
+    --- PASS: TestJepsen/seed=210 (3.39s)
+    --- PASS: TestJepsen/seed=211 (3.49s)
+    --- PASS: TestJepsen/seed=208 (3.51s)
+    --- PASS: TestJepsen/seed=209 (3.64s)
+    --- PASS: TestJepsen/seed=203 (3.10s)
+    --- PASS: TestJepsen/seed=202 (3.03s)
+    --- PASS: TestJepsen/seed=204 (3.27s)
+    --- PASS: TestJepsen/seed=199 (3.10s)
+    --- PASS: TestJepsen/seed=201 (3.14s)
+    --- PASS: TestJepsen/seed=200 (3.14s)
+    --- PASS: TestJepsen/seed=198 (3.19s)
+    --- PASS: TestJepsen/seed=197 (3.11s)
+    --- PASS: TestJepsen/seed=196 (3.13s)
+    --- PASS: TestJepsen/seed=195 (3.14s)
+    --- PASS: TestJepsen/seed=194 (3.30s)
+    --- PASS: TestJepsen/seed=193 (3.26s)
+    --- PASS: TestJepsen/seed=192 (3.23s)
+    --- PASS: TestJepsen/seed=191 (3.33s)
+    --- PASS: TestJepsen/seed=189 (3.23s)
+    --- PASS: TestJepsen/seed=188 (3.28s)
+    --- PASS: TestJepsen/seed=184 (3.18s)
+    --- PASS: TestJepsen/seed=187 (3.30s)
+    --- PASS: TestJepsen/seed=186 (3.22s)
+    --- PASS: TestJepsen/seed=190 (3.43s)
+    --- PASS: TestJepsen/seed=185 (3.31s)
+    --- PASS: TestJepsen/seed=183 (3.23s)
+    --- PASS: TestJepsen/seed=182 (3.12s)
+    --- PASS: TestJepsen/seed=181 (3.12s)
+    --- PASS: TestJepsen/seed=180 (3.23s)
+    --- PASS: TestJepsen/seed=179 (3.15s)
+    --- PASS: TestJepsen/seed=178 (3.25s)
+    --- PASS: TestJepsen/seed=176 (3.19s)
+    --- PASS: TestJepsen/seed=177 (3.23s)
+    --- PASS: TestJepsen/seed=86 (3.18s)
+    --- PASS: TestJepsen/seed=88 (3.26s)
+    --- PASS: TestJepsen/seed=87 (3.31s)
+    --- PASS: TestJepsen/seed=85 (3.25s)
+    --- PASS: TestJepsen/seed=83 (3.25s)
+    --- PASS: TestJepsen/seed=82 (3.18s)
+    --- PASS: TestJepsen/seed=84 (3.48s)
+    --- PASS: TestJepsen/seed=80 (3.14s)
+    --- PASS: TestJepsen/seed=77 (3.12s)
+    --- PASS: TestJepsen/seed=79 (3.16s)
+    --- PASS: TestJepsen/seed=75 (3.12s)
+    --- PASS: TestJepsen/seed=81 (3.47s)
+    --- PASS: TestJepsen/seed=76 (3.23s)
+    --- PASS: TestJepsen/seed=74 (3.22s)
+    --- PASS: TestJepsen/seed=72 (3.09s)
+    --- PASS: TestJepsen/seed=71 (3.11s)
+    --- PASS: TestJepsen/seed=73 (3.32s)
+    --- PASS: TestJepsen/seed=78 (3.51s)
+    --- PASS: TestJepsen/seed=70 (3.51s)
+    --- PASS: TestJepsen/seed=69 (3.15s)
+    --- PASS: TestJepsen/seed=68 (3.25s)
+    --- PASS: TestJepsen/seed=66 (3.24s)
+    --- PASS: TestJepsen/seed=67 (3.32s)
+    --- PASS: TestJepsen/seed=63 (3.14s)
+    --- PASS: TestJepsen/seed=62 (3.17s)
+    --- PASS: TestJepsen/seed=61 (3.23s)
+    --- PASS: TestJepsen/seed=64 (3.35s)
+    --- PASS: TestJepsen/seed=65 (3.41s)
+    --- PASS: TestJepsen/seed=59 (3.22s)
+    --- PASS: TestJepsen/seed=60 (3.42s)
+    --- PASS: TestJepsen/seed=58 (3.13s)
+    --- PASS: TestJepsen/seed=57 (3.31s)
+    --- PASS: TestJepsen/seed=56 (3.17s)
+    --- PASS: TestJepsen/seed=54 (3.20s)
+    --- PASS: TestJepsen/seed=55 (3.22s)
+    --- PASS: TestJepsen/seed=52 (3.18s)
+    --- PASS: TestJepsen/seed=53 (3.25s)
+    --- PASS: TestJepsen/seed=51 (3.10s)
+    --- PASS: TestJepsen/seed=49 (3.21s)
+    --- PASS: TestJepsen/seed=50 (3.32s)
+    --- PASS: TestJepsen/seed=47 (3.28s)
+    --- PASS: TestJepsen/seed=46 (3.16s)
+    --- PASS: TestJepsen/seed=48 (3.62s)
+    --- PASS: TestJepsen/seed=45 (3.13s)
+    --- PASS: TestJepsen/seed=43 (3.03s)
+    --- PASS: TestJepsen/seed=41 (3.15s)
+    --- PASS: TestJepsen/seed=44 (3.35s)
+    --- PASS: TestJepsen/seed=40 (3.22s)
+    --- PASS: TestJepsen/seed=42 (3.35s)
+    --- PASS: TestJepsen/seed=38 (3.25s)
+    --- PASS: TestJepsen/seed=37 (3.18s)
+    --- PASS: TestJepsen/seed=39 (3.51s)
+    --- PASS: TestJepsen/seed=36 (3.43s)
+    --- PASS: TestJepsen/seed=35 (3.40s)
+    --- PASS: TestJepsen/seed=34 (3.37s)
+    --- PASS: TestJepsen/seed=33 (3.18s)
+    --- PASS: TestJepsen/seed=32 (3.28s)
+    --- PASS: TestJepsen/seed=29 (3.13s)
+    --- PASS: TestJepsen/seed=30 (3.22s)
+    --- PASS: TestJepsen/seed=28 (3.12s)
+    --- PASS: TestJepsen/seed=31 (3.28s)
+    --- PASS: TestJepsen/seed=27 (3.10s)
+    --- PASS: TestJepsen/seed=26 (3.16s)
+    --- PASS: TestJepsen/seed=25 (3.31s)
+    --- PASS: TestJepsen/seed=23 (3.20s)
+    --- PASS: TestJepsen/seed=24 (3.25s)
+    --- PASS: TestJepsen/seed=22 (3.19s)
+    --- PASS: TestJepsen/seed=21 (3.12s)
+    --- PASS: TestJepsen/seed=19 (3.11s)
+    --- PASS: TestJepsen/seed=18 (3.10s)
+    --- PASS: TestJepsen/seed=16 (3.12s)
+    --- PASS: TestJepsen/seed=15 (3.15s)
+    --- PASS: TestJepsen/seed=17 (3.38s)
+    --- PASS: TestJepsen/seed=20 (3.57s)
+    --- PASS: TestJepsen/seed=13 (3.10s)
+    --- PASS: TestJepsen/seed=14 (3.48s)
+    --- PASS: TestJepsen/seed=11 (3.08s)
+    --- PASS: TestJepsen/seed=10 (3.13s)
+    --- PASS: TestJepsen/seed=12 (3.23s)
+    --- PASS: TestJepsen/seed=9 (3.06s)
+    --- PASS: TestJepsen/seed=7 (3.07s)
+    --- PASS: TestJepsen/seed=8 (3.14s)
+    --- PASS: TestJepsen/seed=6 (3.19s)
+    --- PASS: TestJepsen/seed=4 (3.13s)
+    --- PASS: TestJepsen/seed=3 (3.19s)
+    --- PASS: TestJepsen/seed=5 (3.35s)
+    --- PASS: TestJepsen/seed=133 (3.12s)
+    --- PASS: TestJepsen/seed=2 (3.36s)
+    --- PASS: TestJepsen/seed=175 (3.12s)
+    --- PASS: TestJepsen/seed=174 (3.26s)
+    --- PASS: TestJepsen/seed=173 (3.24s)
+    --- PASS: TestJepsen/seed=172 (3.19s)
+    --- PASS: TestJepsen/seed=170 (3.08s)
+    --- PASS: TestJepsen/seed=171 (3.29s)
+    --- PASS: TestJepsen/seed=169 (3.14s)
+    --- PASS: TestJepsen/seed=166 (3.09s)
+    --- PASS: TestJepsen/seed=168 (3.26s)
+    --- PASS: TestJepsen/seed=167 (3.24s)
+    --- PASS: TestJepsen/seed=165 (3.23s)
+    --- PASS: TestJepsen/seed=164 (3.12s)
+    --- PASS: TestJepsen/seed=163 (3.22s)
+    --- PASS: TestJepsen/seed=162 (3.23s)
+    --- PASS: TestJepsen/seed=161 (3.42s)
+    --- PASS: TestJepsen/seed=160 (3.07s)
+    --- PASS: TestJepsen/seed=159 (3.22s)
+    --- PASS: TestJepsen/seed=157 (3.34s)
+    --- PASS: TestJepsen/seed=156 (3.24s)
+    --- PASS: TestJepsen/seed=158 (3.49s)
+    --- PASS: TestJepsen/seed=152 (3.15s)
+    --- PASS: TestJepsen/seed=155 (3.41s)
+    --- PASS: TestJepsen/seed=153 (3.23s)
+    --- PASS: TestJepsen/seed=154 (3.44s)
+    --- PASS: TestJepsen/seed=151 (3.28s)
+    --- PASS: TestJepsen/seed=150 (3.23s)
+    --- PASS: TestJepsen/seed=149 (3.21s)
+    --- PASS: TestJepsen/seed=148 (3.37s)
+    --- PASS: TestJepsen/seed=147 (3.07s)
+    --- PASS: TestJepsen/seed=146 (3.25s)
+    --- PASS: TestJepsen/seed=144 (3.25s)
+    --- PASS: TestJepsen/seed=145 (3.36s)
+    --- PASS: TestJepsen/seed=142 (3.18s)
+    --- PASS: TestJepsen/seed=143 (3.22s)
+    --- PASS: TestJepsen/seed=141 (3.16s)
+    --- PASS: TestJepsen/seed=140 (3.26s)
+    --- PASS: TestJepsen/seed=139 (3.38s)
+    --- PASS: TestJepsen/seed=138 (3.19s)
+    --- PASS: TestJepsen/seed=137 (3.42s)
+    --- PASS: TestJepsen/seed=136 (3.08s)
+    --- PASS: TestJepsen/seed=135 (3.08s)
+    --- PASS: TestJepsen/seed=134 (3.22s)
+    --- PASS: TestJepsen/seed=111 (3.14s)
+    --- PASS: TestJepsen/seed=131 (3.15s)
+    --- PASS: TestJepsen/seed=130 (3.20s)
+    --- PASS: TestJepsen/seed=129 (3.20s)
+    --- PASS: TestJepsen/seed=132 (3.37s)
+    --- PASS: TestJepsen/seed=127 (3.08s)
+    --- PASS: TestJepsen/seed=126 (3.11s)
+    --- PASS: TestJepsen/seed=125 (3.20s)
+    --- PASS: TestJepsen/seed=128 (4.06s)
+    --- PASS: TestJepsen/seed=124 (3.27s)
+    --- PASS: TestJepsen/seed=123 (3.25s)
+    --- PASS: TestJepsen/seed=121 (3.13s)
+    --- PASS: TestJepsen/seed=122 (3.16s)
+    --- PASS: TestJepsen/seed=120 (3.10s)
+    --- PASS: TestJepsen/seed=118 (3.09s)
+    --- PASS: TestJepsen/seed=117 (3.06s)
+    --- PASS: TestJepsen/seed=119 (3.36s)
+    --- PASS: TestJepsen/seed=116 (3.11s)
+    --- PASS: TestJepsen/seed=115 (3.15s)
+    --- PASS: TestJepsen/seed=114 (3.32s)
+    --- PASS: TestJepsen/seed=113 (3.65s)
+    --- PASS: TestJepsen/seed=112 (3.17s)
+    --- PASS: TestJepsen/seed=100 (3.58s)
+    --- PASS: TestJepsen/seed=110 (3.18s)
+    --- PASS: TestJepsen/seed=109 (3.22s)
+    --- PASS: TestJepsen/seed=106 (3.08s)
+    --- PASS: TestJepsen/seed=107 (3.12s)
+    --- PASS: TestJepsen/seed=108 (3.27s)
+    --- PASS: TestJepsen/seed=105 (3.16s)
+    --- PASS: TestJepsen/seed=104 (3.16s)
+    --- PASS: TestJepsen/seed=103 (3.10s)
+    --- PASS: TestJepsen/seed=102 (3.34s)
+    --- PASS: TestJepsen/seed=101 (3.12s)
+    --- PASS: TestJepsen/seed=95 (3.12s)
+    --- PASS: TestJepsen/seed=99 (3.27s)
+    --- PASS: TestJepsen/seed=98 (3.32s)
+    --- PASS: TestJepsen/seed=258 (3.21s)
+    --- PASS: TestJepsen/seed=300 (3.28s)
+    --- PASS: TestJepsen/seed=299 (3.20s)
+    --- PASS: TestJepsen/seed=97 (3.68s)
+    --- PASS: TestJepsen/seed=96 (3.59s)
+    --- PASS: TestJepsen/seed=298 (3.23s)
+    --- PASS: TestJepsen/seed=297 (3.29s)
+    --- PASS: TestJepsen/seed=296 (3.41s)
+    --- PASS: TestJepsen/seed=295 (3.24s)
+    --- PASS: TestJepsen/seed=294 (3.06s)
+    --- PASS: TestJepsen/seed=293 (3.32s)
+    --- PASS: TestJepsen/seed=292 (3.33s)
+    --- PASS: TestJepsen/seed=291 (3.31s)
+    --- PASS: TestJepsen/seed=290 (3.36s)
+    --- PASS: TestJepsen/seed=285 (3.19s)
+    --- PASS: TestJepsen/seed=287 (3.33s)
+    --- PASS: TestJepsen/seed=286 (3.51s)
+    --- PASS: TestJepsen/seed=288 (3.57s)
+    --- PASS: TestJepsen/seed=289 (3.64s)
+    --- PASS: TestJepsen/seed=284 (3.26s)
+    --- PASS: TestJepsen/seed=283 (3.19s)
+    --- PASS: TestJepsen/seed=282 (3.32s)
+    --- PASS: TestJepsen/seed=281 (3.21s)
+    --- PASS: TestJepsen/seed=280 (3.07s)
+    --- PASS: TestJepsen/seed=279 (3.15s)
+    --- PASS: TestJepsen/seed=277 (3.06s)
+    --- PASS: TestJepsen/seed=278 (3.40s)
+    --- PASS: TestJepsen/seed=276 (3.26s)
+    --- PASS: TestJepsen/seed=274 (3.14s)
+    --- PASS: TestJepsen/seed=275 (3.41s)
+    --- PASS: TestJepsen/seed=273 (3.40s)
+    --- PASS: TestJepsen/seed=271 (3.30s)
+    --- PASS: TestJepsen/seed=272 (3.53s)
+    --- PASS: TestJepsen/seed=270 (3.31s)
+    --- PASS: TestJepsen/seed=269 (3.13s)
+    --- PASS: TestJepsen/seed=268 (3.23s)
+    --- PASS: TestJepsen/seed=267 (3.36s)
+    --- PASS: TestJepsen/seed=266 (3.22s)
+    --- PASS: TestJepsen/seed=265 (3.19s)
+    --- PASS: TestJepsen/seed=264 (3.19s)
+    --- PASS: TestJepsen/seed=262 (3.07s)
+    --- PASS: TestJepsen/seed=263 (3.38s)
+    --- PASS: TestJepsen/seed=261 (3.15s)
+    --- PASS: TestJepsen/seed=260 (3.14s)
+    --- PASS: TestJepsen/seed=259 (3.33s)
+    --- PASS: TestJepsen/seed=92 (3.27s)
+    --- PASS: TestJepsen/seed=94 (3.10s)
+    --- PASS: TestJepsen/seed=93 (3.18s)
+    --- PASS: TestJepsen/seed=90 (3.14s)
+    --- PASS: TestJepsen/seed=91 (3.31s)
+    --- PASS: TestJepsen/seed=237 (3.18s)
+    --- PASS: TestJepsen/seed=257 (3.13s)
+    --- PASS: TestJepsen/seed=256 (3.22s)
+    --- PASS: TestJepsen/seed=254 (3.15s)
+    --- PASS: TestJepsen/seed=255 (3.32s)
+    --- PASS: TestJepsen/seed=253 (3.20s)
+    --- PASS: TestJepsen/seed=252 (3.32s)
+    --- PASS: TestJepsen/seed=251 (3.19s)
+    --- PASS: TestJepsen/seed=250 (3.15s)
+    --- PASS: TestJepsen/seed=249 (3.13s)
+    --- PASS: TestJepsen/seed=248 (3.08s)
+    --- PASS: TestJepsen/seed=247 (3.15s)
+    --- PASS: TestJepsen/seed=245 (3.04s)
+    --- PASS: TestJepsen/seed=246 (3.06s)
+    --- PASS: TestJepsen/seed=242 (3.06s)
+    --- PASS: TestJepsen/seed=244 (3.38s)
+    --- PASS: TestJepsen/seed=243 (3.33s)
+    --- PASS: TestJepsen/seed=241 (3.48s)
+    --- PASS: TestJepsen/seed=240 (3.29s)
+    --- PASS: TestJepsen/seed=239 (3.33s)
+    --- PASS: TestJepsen/seed=238 (3.09s)
+    --- PASS: TestJepsen/seed=226 (3.26s)
+    --- PASS: TestJepsen/seed=236 (3.15s)
+    --- PASS: TestJepsen/seed=235 (3.12s)
+    --- PASS: TestJepsen/seed=233 (3.12s)
+    --- PASS: TestJepsen/seed=234 (3.15s)
+    --- PASS: TestJepsen/seed=231 (3.18s)
+    --- PASS: TestJepsen/seed=230 (3.23s)
+    --- PASS: TestJepsen/seed=232 (3.39s)
+    --- PASS: TestJepsen/seed=229 (3.29s)
+    --- PASS: TestJepsen/seed=228 (3.09s)
+    --- PASS: TestJepsen/seed=227 (3.12s)
+    --- PASS: TestJepsen/seed=221 (3.26s)
+    --- PASS: TestJepsen/seed=223 (3.08s)
+    --- PASS: TestJepsen/seed=225 (3.37s)
+    --- PASS: TestJepsen/seed=222 (3.20s)
+    --- PASS: TestJepsen/seed=224 (3.46s)
+    --- PASS: TestJepsen/seed=218 (3.37s)
+    --- PASS: TestJepsen/seed=217 (3.20s)
+    --- PASS: TestJepsen/seed=220 (3.28s)
+    --- PASS: TestJepsen/seed=219 (3.25s)
+    --- PASS: TestJepsen/seed=216 (3.15s)
+    --- PASS: TestJepsen/seed=89 (3.20s)
+PASS
+ok  	github.com/wguo7/raft-kv/harness	82.724s
+exit=0

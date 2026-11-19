@@ -1,0 +1,13 @@
+{
+  "clients": 256,
+  "errors": 0,
+  "max_ms": 62.183,
+  "new_terms": 0,
+  "p50_ms": 2.661,
+  "p999_ms": 50.97,
+  "p99_ms": 7.468,
+  "seconds": 20.001488509,
+  "value_size": 64,
+  "writes": 1663511,
+  "writes_per_sec": 83169.36008294961
+}

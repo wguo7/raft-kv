@@ -1,0 +1,3 @@
+ Container raft-kv-bench-run-294bd9f89bfe Creating 
+ Container raft-kv-bench-run-294bd9f89bfe Created 
+clients=256 writes=1452495 errors=0 new_terms=1 in 20.0s: 72633 writes/s, p50 2.71 ms, p99 13.45 ms, max 775.73 ms

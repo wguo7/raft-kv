@@ -1,0 +1,6 @@
+14:46:40 bench256 run1: e2x2-pg | e2x2-pg cpu 0.00% mem 1.076GiB / 4GiB
+14:47:05 bench256 run2: e2x2-pg | e2x2-pg cpu 0.00% mem 1.076GiB / 4GiB
+14:47:29 bench256 run3: e2x2-pg | e2x2-pg cpu 0.00% mem 1.076GiB / 4GiB
+14:47:54 bench16: e2x2-pg | e2x2-pg cpu 0.00% mem 1.076GiB / 4GiB
+14:48:18 failover: e2x2-pg | e2x2-pg cpu 0.00% mem 1.076GiB / 4GiB
+14:49:26 end: e2x2-pg | e2x2-pg cpu 0.16% mem 1.076GiB / 4GiB

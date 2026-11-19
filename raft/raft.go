@@ -64,6 +64,8 @@ type Node struct {
 	replicate map[int]chan struct{}
 	flush     chan struct{}
 	stop      chan struct{}
+	rpcCtx    context.Context // parent of every outgoing RPC; Stop cancels it
+	rpcCancel context.CancelFunc
 	stopped   bool
 	wg        sync.WaitGroup
 }
@@ -92,6 +94,7 @@ func New(cfg Config) (*Node, error) {
 		flush:      make(chan struct{}, 1),
 		stop:       make(chan struct{}),
 	}
+	n.rpcCtx, n.rpcCancel = context.WithCancel(context.Background())
 	n.durableIndex = n.lastIndex()
 	if st.SnapIndex > 0 {
 		n.commitIndex = st.SnapIndex
@@ -127,6 +130,8 @@ func (n *Node) Stop() {
 	close(n.stop)
 	n.applyCond.Broadcast()
 	n.mu.Unlock()
+	// Abort in-flight RPCs so Stop does not wait out their timeouts.
+	n.rpcCancel()
 	n.wg.Wait()
 }
 
@@ -350,7 +355,7 @@ func (n *Node) collectVotes(term uint64, preVote bool) bool {
 			continue
 		}
 		go func(p int) {
-			ctx, cancel := context.WithTimeout(context.Background(), n.cfg.RPCTimeout)
+			ctx, cancel := context.WithTimeout(n.rpcCtx, n.cfg.RPCTimeout)
 			defer cancel()
 			reply, err := n.cfg.Transport.RequestVote(ctx, p, args)
 			if err != nil {
@@ -500,7 +505,7 @@ func (n *Node) replicateOnce(peer int, trigger chan struct{}) {
 	term := n.term
 	n.mu.Unlock()
 
-	ctx, cancel := context.WithTimeout(context.Background(), n.cfg.RPCTimeout)
+	ctx, cancel := context.WithTimeout(n.rpcCtx, n.cfg.RPCTimeout)
 	reply, err := n.cfg.Transport.AppendEntries(ctx, peer, args)
 	cancel()
 	if err != nil {
@@ -821,7 +826,7 @@ func (n *Node) sendSnapshot(peer int, trigger chan struct{}) {
 	n.mu.Unlock()
 
 	// Snapshots are larger than normal RPCs; allow more time.
-	ctx, cancel := context.WithTimeout(context.Background(), 4*n.cfg.RPCTimeout)
+	ctx, cancel := context.WithTimeout(n.rpcCtx, 4*n.cfg.RPCTimeout)
 	reply, err := n.cfg.Transport.InstallSnapshot(ctx, peer, args)
 	cancel()
 	if err != nil {

@@ -1,0 +1,3 @@
+ Container raft-kv-bench-run-bab0973828c2 Creating 
+ Container raft-kv-bench-run-bab0973828c2 Created 
+clients=256 writes=1663957 errors=0 new_terms=0 in 20.0s: 83226 writes/s, p50 2.65 ms, p99 7.75 ms, max 63.90 ms

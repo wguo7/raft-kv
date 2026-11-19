@@ -1,0 +1,3 @@
+ Container raft-kv-bench-run-f62542224aa0 Creating 
+ Container raft-kv-bench-run-f62542224aa0 Created 
+clients=256 writes=1559376 errors=0 new_terms=0 in 20.0s: 78069 writes/s, p50 2.61 ms, p99 13.57 ms, max 216.89 ms

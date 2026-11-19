@@ -1,0 +1,3 @@
+ Container raft-kv-bench-run-8d1e91681681 Creating 
+ Container raft-kv-bench-run-8d1e91681681 Created 
+clients=256 writes=1188367 errors=0 new_terms=1 in 20.0s: 59424 writes/s, p50 2.81 ms, p99 8.14 ms, max 59.22 ms

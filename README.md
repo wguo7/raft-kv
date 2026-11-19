@@ -1,6 +1,6 @@
 # raft-kv
 
-A linearizable key-value store replicated with Raft, written in Go with no dependencies outside the standard library (the test harness uses the Porcupine linearizability checker). It is a from-scratch implementation for learning and demonstrating how consensus behaves under failure, with a Jepsen-style fault-injection harness and benchmarks on a 5-node Docker cluster.
+A linearizable key-value store replicated with Raft, written in Go. Nodes talk to each other over gRPC with Protocol Buffers (`google.golang.org/grpc`, `google.golang.org/protobuf`); the only other dependency is the Porcupine linearizability checker in the test harness. It is a from-scratch implementation for learning and demonstrating how consensus behaves under failure, with a Jepsen-style fault-injection harness and benchmarks on a 5-node Docker cluster.
 
 ## Run it
 
@@ -12,28 +12,39 @@ curl localhost:8081/status
 
 docker compose run --rm bench -clients 256 -duration 20s    # write benchmark, inside the cluster network
 go run ./cmd/failover -trials 30                            # kill the leader 30 times, time recovery
+scripts/bench.sh grpc bench/results-2026-11-19              # all of the above for one transport, raw output to the folder
+RAFT_TRANSPORT=tcp docker compose up -d --force-recreate    # same cluster on the net/rpc transport
 
-go test ./...                                               # unit tests, rule tests, 10 harness runs
-go test ./harness -run TestJepsen -args -seeds 300          # 300 randomized fault runs
+go test ./...                                               # unit tests, rule tests, transport tests, 10 harness runs
+RAFTKV_WIRE=grpc go test ./...                              # the same, with harness messages sent over gRPC
+RAFTKV_WIRE=grpc go test ./harness -run TestJepsen -v -args -seeds 300   # 300 randomized fault runs over gRPC
 python3 scripts/mutation_test.py                            # does the harness catch planted bugs?
 ```
 
 ## Results
 
-Measured on 2026-10-20 on one Apple M-series Mac: five node containers and the load generator in a 6-CPU Linux VM (colima, a Docker runtime for macOS), each node with its WAL on its own Docker volume. Raw output is in `results/`.
+Measured on 2026-11-19 on one Apple M-series Mac: five node containers and the load generator in a 6-CPU Linux VM (colima, a Docker runtime for macOS), each node with its WAL on its own Docker volume. The gRPC and net/rpc runs ran back to back on the same cluster with `scripts/bench.sh`, 14:46 to 14:52. The only other container on the VM was an idle PostgreSQL database (0.00 to 0.16% CPU, logged before every step in `*-other-containers.txt`). The Mac's 1-minute load average was 5.8 to 7.1 on 12 cores (VM load was not recorded). Raw output is in `bench/results-2026-11-19/`. An earlier run that afternoon, with the same database container present, is in `bench/results-2026-11-19/shared-vm-first-run/`. The October numbers (net/rpc only) are in `results/`.
 
-| Measurement | Result |
+| Measurement | gRPC (default) | net/rpc (`-transport tcp`) |
+|---|---|---|
+| Write throughput, 256 concurrent clients, three 20 s runs | 72,633, 82,619 and 82,950 acknowledged writes/s | 66,839, 87,696 and 74,423 acknowledged writes/s |
+| Write latency in those runs | p50 2.7 ms; p99 7.6 ms without an election, 13.5 ms with one; max 776 ms | p50 2.5 to 2.6 ms; p99 7.3 ms without an election, 13.4 to 16.2 ms with; max 877 ms |
+| New terms observed during those runs (elections) | 1 (run 1) | 5 (3 in run 1, 2 in run 3) |
+| Write throughput, 16 clients, one 20 s run | 14,755 writes/s, p50 1.02 ms (1 election, max 1.33 s) | 12,334 writes/s, p50 1.00 ms (2 elections, max 2.00 s) |
+| Leader killed with `docker kill`, 30 trials: kill to first committed write | min 191, median 238, p90 274, p95 285, max 309 ms; 28 of 30 under 300 ms | min 190, median 229, p90 286, p95 305, max 360 ms; 27 of 30 under 300 ms |
+
+| Other checks | Result |
 |---|---|
-| Write throughput, 256 concurrent clients, three 20 s runs | 93,148, 84,412 and 67,083 acknowledged writes/s |
-| Write latency in those runs | p50 2.3 to 3.3 ms, p99 6.8 to 9.0 ms, max 88 ms |
-| Elections during those runs | 0 |
-| Write throughput, 16 clients | 12,345 writes/s, p50 0.97 ms |
-| Leader killed with `docker kill`, 30 trials | first committed write 189 to 351 ms after the kill: median 253 ms, p90 295 ms, 27 of 30 under 300 ms |
-| Memory per node after 5.6 million writes | 58 to 89 MB (1.2 GB before log compaction was added) |
-| Fault-injection harness, 300 seeded runs | 10.4 million client operations, 1,567 elections, 44,196 snapshot installs; every history linearizable, no safety violation |
+| Fault-injection harness over gRPC, 300 seeded runs (2026-11-19) | 3.69 million client operations (131 with unknown outcome), 1,604 elections, 13,738 snapshots restored, 4.85 million Raft messages through gRPC; every history linearizable, no safety violation |
+| Fault-injection harness, in-process delivery, 300 seeded runs (2026-10-20) | 10.4 million client operations, 1,567 elections, 44,196 snapshot installs; every history linearizable, no safety violation |
+| Memory per node after 5.6 million writes (2026-10-20) | 58 to 89 MB (1.2 GB before log compaction was added) |
 | Mutation test, 7 planted Raft bugs | harness alone catches 4 or 5 of 7 depending on the run; harness plus rule tests catch 7 of 7 (`results/mutation.txt`) |
 
-A write counts once the leader has it on a majority of disks and has applied it. Throughput varies run to run by about 30% because the VM shares the host with other work. Failover time is dominated by the election timeout, 150 to 300 ms, the range the Raft paper suggests. Lowering it shortens failover at the cost of more spurious elections on a loaded host.
+A write counts once the leader has it on a majority of disks and has applied it. Inside the VM an fsync may return before the data reaches the Mac's physical disk. With a real fsync on macOS (F_FULLFSYNC), the same five nodes run as plain processes sustained 11,838 writes/s (see Limitations).
+
+Every slow run had an election in it. Without one, gRPC ran at 82,619 and 82,950 writes/s and net/rpc at 87,696 (one run). net/rpc was slightly ahead on throughput and on p50 latency in all three 256-client runs (2.5 to 2.6 ms against 2.7 ms), but three runs per transport are too few to call a difference this small, and the gap between two runs of one transport is larger.
+
+The elections happened with no fault injected: 9 across the 8 write runs, in the first run on both transports, in both 16-client runs, and in one later net/rpc run. Their cause has not been traced. Each first run began about 3 seconds after the cluster started, so those may be the cluster still settling; the script does not yet wait for a stable leader before measuring. The others may be a node stalled past the 150 ms election timeout by the busy host. Both are guesses, not measurements. Failover time is dominated by that election timeout, 150 to 300 ms, the range the Raft paper suggests. Lowering it shortens failover at the cost of more spurious elections on a loaded host.
 
 ## Design
 
@@ -45,7 +56,15 @@ The KV layer snapshots its map and client-session table every 100,000 entries. T
 
 In the KV layer (`kv/`), every operation, reads included, goes through the log, so reads are linearizable without leases. Each client session carries a sequence number, and a retried command returns its first result instead of applying twice.
 
-Nodes talk to each other with net/rpc over TCP, and clients use HTTP.
+Clients use HTTP.
+
+## Transport
+
+Nodes send AppendEntries, RequestVote and InstallSnapshot to each other as gRPC calls. The messages are defined in `proto/raft.proto`, and the generated Go code is checked in under `proto/raftpb/` (regenerate with `protoc --proto_path=proto --go_out=proto/raftpb --go_opt=paths=source_relative --go-grpc_out=proto/raftpb --go-grpc_opt=paths=source_relative proto/raft.proto`). `transport/grpc.go` implements the same `raft.Transport` interface as the original net/rpc transport in `transport/tcp.go`, which stays available with `kvnode -transport tcp` (or `RAFT_TRANSPORT=tcp` for Docker Compose).
+
+Each node holds one HTTP/2 connection per peer and lets gRPC reconnect after a peer restarts. The reconnect backoff is capped at 1 s instead of gRPC's default 120 s, so a restarted follower rejoins within about a second. The Raft core gives every outgoing call its RPC timeout as a context deadline (by default the minimum election timeout, four times that for a snapshot), which gRPC enforces on the caller's side. Stopping a node cancels its outgoing calls. A peer that dies without closing its socket costs one timed-out call; keepalive (a ping after 10 s without traffic) then closes the dead connection so the next call redials. The message size limit is raised from 4 MB to 256 MB because a large AppendEntries batch or a snapshot, sent in one message, can exceed 4 MB. Protocol Buffers cannot tell an empty `bytes` field from an absent one, but the log can: a nil entry is the no-op a new leader appends, and an empty one is a client command, so each entry carries an explicit `noop` flag.
+
+Why gRPC over net/rpc: the wire format is a schema in its own file that any language can generate code from, while net/rpc's gob encoding is Go-only and its schema is whatever the Go structs are. Fields can be added later without breaking nodes that run the old version. Deadline propagation and reconnect are part of the library instead of code in this repository. On these benchmarks throughput and median latency are the same within run-to-run noise (table above).
 
 ## Testing
 
@@ -57,7 +76,7 @@ In the fault-injection harness (`harness/`), each run starts five nodes in one p
 - every node applies the same command at each index, in order,
 - the cluster makes progress within 2 seconds of healing and all nodes converge.
 
-The network is simulated in-process, not a real one cut with iptables as Jepsen does; timing on real sockets is covered by the Docker benchmarks instead.
+The network is simulated in-process, not a real one cut with iptables as Jepsen does. With `RAFTKV_WIRE=grpc`, each node in the harness also runs a real gRPC server on a loopback port: the simulated network still decides which messages are dropped, delayed or partitioned, and every message it delivers is encoded as Protocol Buffers and sent through the gRPC transport. Timing on real sockets between machines is covered by the Docker benchmarks.
 
 The rule tests (`raft/rules_test.go`) are three deterministic tests for rules whose violations need timing too precise for random faults to hit reliably: a vote survives a crash, a leader never commits an earlier-term entry by counting replicas (Raft paper, figure 8), and a follower commits only the prefix the leader's RPC vouched for.
 

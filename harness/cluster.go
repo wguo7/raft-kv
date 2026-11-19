@@ -28,6 +28,7 @@ type Cluster struct {
 	elected  int               // number of elections won
 	votes    map[[2]uint64]int // (term, voter) -> candidate
 	restored int               // snapshots delivered to state machines
+	links    map[int]*grpcLink // RAFTKV_WIRE=grpc: each live node's gRPC server and client
 	errs     []string
 }
 
@@ -55,6 +56,7 @@ func NewCluster(n int, seed int64, timing Timing) *Cluster {
 		log:      map[uint64][]byte{},
 		leaders:  map[uint64]int{},
 		votes:    map[[2]uint64]int{},
+		links:    map[int]*grpcLink{},
 	}
 	for i := 1; i <= n; i++ {
 		c.ids = append(c.ids, i)
@@ -97,6 +99,17 @@ func (c *Cluster) Start(id int) {
 			toKV <- m
 		}
 	}()
+	if Wire == "grpc" {
+		link, err := startGRPC(id, node)
+		if err != nil {
+			panic(err)
+		}
+		c.mu.Lock()
+		c.links[id] = link
+		c.mu.Unlock()
+		c.Net.Register(id, link)
+		return
+	}
 	c.Net.Register(id, node)
 }
 
@@ -107,7 +120,12 @@ func (c *Cluster) Crash(id int) {
 	node, srv := c.nodes[id], c.servers[id]
 	delete(c.nodes, id)
 	delete(c.servers, id)
+	link := c.links[id]
+	delete(c.links, id)
 	c.mu.Unlock()
+	if link != nil {
+		link.stop()
+	}
 	if node == nil {
 		return
 	}

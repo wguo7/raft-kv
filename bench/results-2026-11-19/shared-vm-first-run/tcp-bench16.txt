@@ -1,0 +1,3 @@
+ Container raft-kv-bench-run-f8ff562cff33 Creating 
+ Container raft-kv-bench-run-f8ff562cff33 Created 
+clients=16 writes=280453 errors=0 new_terms=1 in 20.0s: 14020 writes/s, p50 0.95 ms, p99 4.19 ms, max 577.29 ms

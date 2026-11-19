@@ -1,0 +1,144 @@
+ Image raft-kv:latest Building 
+ Image raft-kv:latest Building 
+ Image raft-kv:latest Building 
+ Image raft-kv:latest Building 
+ Image raft-kv:latest Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.29kB done
+#1 DONE 0.0s
+
+#2 [node3 internal] load build definition from Dockerfile
+#2 transferring dockerfile: 306B done
+#2 DONE 0.0s
+
+#3 [node1 internal] load metadata for docker.io/library/alpine:3.20
+#3 DONE 0.0s
+
+#4 [node1 internal] load metadata for docker.io/library/golang:1.26-alpine
+#4 DONE 0.5s
+
+#5 [node2 internal] load .dockerignore
+#5 transferring context: 63B done
+#5 DONE 0.0s
+
+#6 [node1 stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc 0.0s done
+#6 DONE 0.0s
+
+#7 [node2 internal] load build context
+#7 transferring context: 171.65kB done
+#7 DONE 0.0s
+
+#8 [node3 build 1/6] FROM docker.io/library/golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab
+#8 resolve docker.io/library/golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab 0.0s done
+#8 sha256:99b7399f206fd45db739f7b8e63c29d1160b8f1574ebc96d161130b1ed4d710a 124B / 124B 0.0s done
+#8 sha256:1514190aeb5e21dad803afaccc1bdbe153c525b2ab471d788f6c40253acc5830 6.29MB / 64.31MB 0.2s
+#8 sha256:1514190aeb5e21dad803afaccc1bdbe153c525b2ab471d788f6c40253acc5830 20.97MB / 64.31MB 0.3s
+#8 sha256:a78c41665b6816791dd9f26a92b13e850ecc855c335e60f40404dd412f8722d2 0B / 246.93kB 0.2s
+#8 sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9 4.19MB / 4.19MB 0.2s done
+#8 extracting sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9 0.0s done
+#8 sha256:1514190aeb5e21dad803afaccc1bdbe153c525b2ab471d788f6c40253acc5830 35.65MB / 64.31MB 0.5s
+#8 sha256:a78c41665b6816791dd9f26a92b13e850ecc855c335e60f40404dd412f8722d2 246.93kB / 246.93kB 0.3s done
+#8 extracting sha256:a78c41665b6816791dd9f26a92b13e850ecc855c335e60f40404dd412f8722d2 0.0s done
+#8 sha256:1514190aeb5e21dad803afaccc1bdbe153c525b2ab471d788f6c40253acc5830 51.38MB / 64.31MB 0.6s
+#8 sha256:1514190aeb5e21dad803afaccc1bdbe153c525b2ab471d788f6c40253acc5830 64.31MB / 64.31MB 0.8s
+#8 sha256:1514190aeb5e21dad803afaccc1bdbe153c525b2ab471d788f6c40253acc5830 64.31MB / 64.31MB 0.8s done
+#8 extracting sha256:1514190aeb5e21dad803afaccc1bdbe153c525b2ab471d788f6c40253acc5830
+#8 extracting sha256:1514190aeb5e21dad803afaccc1bdbe153c525b2ab471d788f6c40253acc5830 0.8s done
+#8 extracting sha256:1514190aeb5e21dad803afaccc1bdbe153c525b2ab471d788f6c40253acc5830 0.8s done
+#8 extracting sha256:99b7399f206fd45db739f7b8e63c29d1160b8f1574ebc96d161130b1ed4d710a done
+#8 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 done
+#8 DONE 1.6s
+
+#9 [node5 build 2/6] WORKDIR /src
+#9 DONE 0.3s
+
+#10 [node4 build 3/6] COPY go.mod go.sum ./
+#10 DONE 0.0s
+
+#11 [node1 build 4/6] RUN go mod download
+#11 DONE 1.4s
+
+#12 [node3 build 5/6] COPY . .
+#12 DONE 0.0s
+
+#13 [node1 build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/ ./cmd/kvnode ./cmd/kvbench
+#13 DONE 4.7s
+
+#14 [node4 stage-1 2/2] COPY --from=build /out/ /usr/local/bin/
+#14 DONE 0.0s
+
+#15 [node4] exporting to image
+#15 exporting layers
+#15 exporting layers 0.3s done
+#15 exporting manifest sha256:3f293ff8bb371565ae49e14f3c01a6937df01357cbaffcaeee79404a088a1a06 done
+#15 exporting config sha256:82bb74cbd3c10e8b2c9c7950eff7539f9fb2da1891a05d8ca9b31910107cf16b 0.0s done
+#15 exporting attestation manifest sha256:aa9615a769e5e503a73b3ad502456b048c6ee4a7294cdb0af4a133e508096cd7
+#15 ...
+
+#16 [node2] exporting to image
+#16 exporting layers 0.3s done
+#16 exporting manifest sha256:776118e2c2f8e58078a403dbc190bfa3a11d524e7ca05988bd8346ca7e00d1b1 done
+#16 exporting config sha256:24864525a27273858a2d84ce7311d754ecf156af248d96d988a606654eb8b13d 0.0s done
+#16 exporting attestation manifest sha256:211950436b22a7f484b6b17e7009a54b7761bae4983fc26480393236ecaf8e71 0.1s done
+#16 exporting manifest list sha256:e9ea34e2f2f26a537f0333f2a9547354402ac1af603e4c091db6d71d490452ff 0.0s done
+#16 naming to docker.io/library/raft-kv:latest done
+#16 unpacking to docker.io/library/raft-kv:latest 0.1s done
+#16 DONE 0.5s
+
+#17 [node3] exporting to image
+#17 exporting layers 0.3s done
+#17 exporting manifest sha256:297583083b3e5dc339a6d4a9ecc83e6c4421de9784aaadd23789ea271a513cbc 0.0s done
+#17 exporting config sha256:0544f2b48c8df06efb645d32dc20aa4e21a7adc23459873a93613952ca55beb4 0.0s done
+#17 exporting attestation manifest sha256:395ba90604a446e42214df0fe87f745293262c109a5964ea78ef87ab97328a38 0.1s done
+#17 exporting manifest list sha256:0d20e98aeee88ad05f21fd7ca69032efc68346c35ed11cdc34524c769bcaeff5 0.0s done
+#17 naming to docker.io/library/raft-kv:latest done
+#17 unpacking to docker.io/library/raft-kv:latest 0.1s done
+#17 DONE 0.5s
+
+#15 [node4] exporting to image
+#15 exporting attestation manifest sha256:aa9615a769e5e503a73b3ad502456b048c6ee4a7294cdb0af4a133e508096cd7 0.1s done
+#15 exporting manifest list sha256:99180f891b658cb49fad91a78bc72bebf4c598b7f362bfa7cd8500c3548d3a91 0.0s done
+#15 naming to docker.io/library/raft-kv:latest done
+#15 unpacking to docker.io/library/raft-kv:latest 0.1s done
+#15 DONE 0.5s
+
+#18 [node1] exporting to image
+#18 exporting layers 0.3s done
+#18 exporting manifest sha256:fa42ae295c3a414bd1255ed7d9486fde5912f43006d3e13d0dd12a92889007ad 0.0s done
+#18 exporting config sha256:bd7ae1d73968ec8a89ac5372b8f707fc01cdf567bd57c76f30799da98a677e16 0.0s done
+#18 exporting attestation manifest sha256:0d2dfef9e89c2f00baf5a1d74e64dd517f757a1cacbb067d773c8184daca2841 0.1s done
+#18 exporting manifest list sha256:3c0b498d0f5ecb4ab31737c7e339cebc22d47255321b3ca3e4ca41126320025d 0.0s done
+#18 naming to docker.io/library/raft-kv:latest done
+#18 unpacking to docker.io/library/raft-kv:latest 0.1s done
+#18 DONE 0.5s
+
+#19 [node5] exporting to image
+#19 exporting layers 0.3s done
+#19 exporting manifest sha256:7db1709e262c0026cccd34067faf6deb8aa6c6b9daffe46e0017008cee0910cb 0.0s done
+#19 exporting config sha256:e6e0f46052167e9bfc9fb9955830d80e6d03d78b1a006331b91f551c617a7a54 0.0s done
+#19 exporting attestation manifest sha256:00da92822529804406b61274856e7e983a244ede0333fd901ff46e5ee4279a7a 0.1s done
+#19 exporting manifest list sha256:ee55f2af7f4640ec2c6478e1f8db6422d3e984ba0400d954058d58325373a510 0.0s done
+#19 naming to docker.io/library/raft-kv:latest done
+#19 unpacking to docker.io/library/raft-kv:latest 0.1s done
+#19 DONE 0.5s
+
+#20 [node4] resolving provenance for metadata file
+#20 DONE 0.0s
+
+#21 [node2] resolving provenance for metadata file
+#21 DONE 0.1s
+
+#22 [node3] resolving provenance for metadata file
+#22 DONE 0.1s
+
+#23 [node5] resolving provenance for metadata file
+#23 DONE 0.0s
+
+#24 [node1] resolving provenance for metadata file
+#24 DONE 0.1s
+ Image raft-kv:latest Built 
+ Image raft-kv:latest Built 
+ Image raft-kv:latest Built 
+ Image raft-kv:latest Built 
+ Image raft-kv:latest Built 

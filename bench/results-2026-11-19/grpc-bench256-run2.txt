@@ -1,0 +1,3 @@
+ Container raft-kv-bench-run-ec2331906f1f Creating 
+ Container raft-kv-bench-run-ec2331906f1f Created 
+clients=256 writes=1652404 errors=0 new_terms=0 in 20.0s: 82619 writes/s, p50 2.69 ms, p99 7.61 ms, max 61.88 ms

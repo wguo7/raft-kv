@@ -1,0 +1,3 @@
+ Container raft-kv-bench-run-d91b6d758eae Creating 
+ Container raft-kv-bench-run-d91b6d758eae Created 
+clients=256 writes=1488415 errors=0 new_terms=2 in 20.0s: 74423 writes/s, p50 2.63 ms, p99 13.37 ms, max 582.13 ms

@@ -30,6 +30,7 @@ func main() {
 	timeout := flag.Duration("request-timeout", time.Second, "max wait for a client command to commit")
 	snapEvery := flag.Uint64("snapshot-every", 100000, "take a snapshot and compact the log every N entries (0 = never)")
 	verbose := flag.Bool("v", false, "log raft events")
+	wire := flag.String("transport", "grpc", "node-to-node RPC transport: grpc (Protocol Buffers over HTTP/2) or tcp (net/rpc, gob)")
 	flag.Parse()
 
 	raftAddrs, httpAddrs, err := parseCluster(*cluster)
@@ -44,6 +45,17 @@ func main() {
 		peers = append(peers, p)
 	}
 
+	var tr raft.Transport
+	var serve func(net.Listener, raft.Handler) error
+	switch *wire {
+	case "grpc":
+		tr, serve = transport.NewGRPC(raftAddrs), transport.ServeGRPC
+	case "tcp":
+		tr, serve = transport.NewTCP(raftAddrs), transport.Serve
+	default:
+		log.Fatalf("-transport %q: want grpc or tcp", *wire)
+	}
+
 	store, err := raft.OpenFileStorage(*dataDir)
 	if err != nil {
 		log.Fatal(err)
@@ -56,7 +68,7 @@ func main() {
 		ElectionTimeoutMin: *elMin,
 		ElectionTimeoutMax: *elMax,
 		Storage:            store,
-		Transport:          transport.NewTCP(raftAddrs),
+		Transport:          tr,
 		ApplyCh:            applyCh,
 	}
 	if *verbose {
@@ -73,10 +85,10 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	go func() { log.Fatal(transport.Serve(l, node)) }()
+	go func() { log.Fatal(serve(l, node)) }()
 
 	_, httpPort, _ := net.SplitHostPort(httpAddrs[*id])
-	log.Printf("node %d: raft on :%s, http on :%s, %d peers", *id, raftPort, httpPort, len(peers))
+	log.Printf("node %d: raft (%s) on :%s, http on :%s, %d peers", *id, *wire, raftPort, httpPort, len(peers))
 	h := &kv.HTTPHandler{Server: srv, LeaderAddrs: httpAddrs, Timeout: *timeout}
 	log.Fatal(http.ListenAndServe(":"+httpPort, h))
 }

@@ -1,0 +1,9 @@
+?   	github.com/wguo7/raft-kv/cmd/failover	[no test files]
+?   	github.com/wguo7/raft-kv/cmd/kvbench	[no test files]
+?   	github.com/wguo7/raft-kv/cmd/kvnode	[no test files]
+ok  	github.com/wguo7/raft-kv/harness	3.499s
+ok  	github.com/wguo7/raft-kv/kv	0.070s
+?   	github.com/wguo7/raft-kv/proto/raftpb	[no test files]
+ok  	github.com/wguo7/raft-kv/raft	14.861s
+ok  	github.com/wguo7/raft-kv/transport	0.123s
+exit=0

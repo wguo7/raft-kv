@@ -1,0 +1,3 @@
+ Container raft-kv-bench-run-33af1afbc4e0 Creating 
+ Container raft-kv-bench-run-33af1afbc4e0 Created 
+clients=16 writes=246699 errors=0 new_terms=2 in 20.0s: 12334 writes/s, p50 1.00 ms, p99 3.58 ms, max 2001.44 ms

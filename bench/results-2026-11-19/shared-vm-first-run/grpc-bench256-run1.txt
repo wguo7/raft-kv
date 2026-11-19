@@ -1,0 +1,3 @@
+ Container raft-kv-bench-run-6cc8754141af Creating 
+ Container raft-kv-bench-run-6cc8754141af Created 
+clients=256 writes=1699411 errors=0 new_terms=0 in 20.0s: 84951 writes/s, p50 2.64 ms, p99 6.85 ms, max 83.62 ms

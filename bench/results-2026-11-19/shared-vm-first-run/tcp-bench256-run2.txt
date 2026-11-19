@@ -1,0 +1,3 @@
+ Container raft-kv-bench-run-3388b10ed60c Creating 
+ Container raft-kv-bench-run-3388b10ed60c Created 
+clients=256 writes=1663511 errors=0 new_terms=0 in 20.0s: 83169 writes/s, p50 2.66 ms, p99 7.47 ms, max 62.18 ms

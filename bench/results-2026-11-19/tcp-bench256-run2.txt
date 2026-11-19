@@ -1,0 +1,3 @@
+ Container raft-kv-bench-run-523da6b64a07 Creating 
+ Container raft-kv-bench-run-523da6b64a07 Created 
+clients=256 writes=1753804 errors=0 new_terms=0 in 20.0s: 87696 writes/s, p50 2.53 ms, p99 7.30 ms, max 57.91 ms
