@@ -99,7 +99,7 @@ func (c *Cluster) Start(id int) {
 			toKV <- m
 		}
 	}()
-	if Wire == "grpc" {
+	if Wire() == "grpc" {
 		link, err := startGRPC(id, node)
 		if err != nil {
 			panic(err)

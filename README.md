@@ -6,9 +6,9 @@ A linearizable key-value store replicated with Raft, written in Go. Nodes talk t
 
 ```sh
 docker compose up -d --build                 # 5 nodes, HTTP on localhost:8081-8085
-curl -X PUT -d hello localhost:8081/kv/greeting
-curl localhost:8081/kv/greeting              # a follower answers 421 with X-Leader set
-curl localhost:8081/status
+curl localhost:8081/status                   # shows the leader's id; node N listens on localhost:808N
+curl -X PUT -d hello localhost:8083/kv/greeting     # if the leader is node 3
+curl localhost:8083/kv/greeting              # a follower answers 421 and names the leader in X-Leader
 
 docker compose run --rm bench -clients 256 -duration 20s    # write benchmark, inside the cluster network
 go run ./cmd/failover -trials 30                            # kill the leader 30 times, time recovery
@@ -19,11 +19,12 @@ go test ./...                                               # unit tests, rule t
 RAFTKV_WIRE=grpc go test ./...                              # the same, with harness messages sent over gRPC
 RAFTKV_WIRE=grpc go test ./harness -run TestJepsen -v -args -seeds 300   # 300 randomized fault runs over gRPC
 python3 scripts/mutation_test.py                            # does the harness catch planted bugs?
+scripts/native_bench.sh OUTDIR                              # five plain processes, no Docker, real fsync on macOS
 ```
 
 ## Results
 
-Measured on 2026-11-19 on one Apple M-series Mac: five node containers and the load generator in a 6-CPU Linux VM (colima, a Docker runtime for macOS), each node with its WAL on its own Docker volume. The gRPC and net/rpc runs ran back to back on the same cluster with `scripts/bench.sh`, 14:46 to 14:52. The only other container on the VM was an idle PostgreSQL database (0.00 to 0.16% CPU, logged before every step in `*-other-containers.txt`). The Mac's 1-minute load average was 5.8 to 7.1 on 12 cores (VM load was not recorded). Raw output is in `bench/results-2026-11-19/`. The failover medians are computed from the per-trial times in `*-failover.json`; the printed summaries in `*-failover.txt` came from a version of the tool that reported the upper of the two middle values (238 and 229 ms), since fixed. An earlier run that afternoon, with the same database container present, is in `bench/results-2026-11-19/shared-vm-first-run/`. The October numbers (net/rpc only) are in `results/`.
+Measured on 2026-11-19 on one Apple M-series Mac: five node containers and the load generator in a 6-CPU Linux VM (colima, a Docker runtime for macOS), each node with its WAL on its own Docker volume. The gRPC and net/rpc runs ran back to back on the same cluster with `scripts/bench.sh`, 14:46 to 14:52. The only other container on the VM was an idle PostgreSQL database (0.00 to 0.16% CPU, logged before every step in `*-other-containers.txt`). The Mac's 1-minute load average was 5.8 to 7.1 on 12 cores (VM load was not recorded). Raw output is in `bench/results-2026-11-19/`. The failover medians are computed from the per-trial times in `*-failover.json`; the printed summaries in `*-failover.txt` came from a version of the tool that reported the upper of the two middle values (238 and 229 ms), since fixed. An earlier run that afternoon, with the same database container present, is in `bench/results-2026-11-19/shared-vm-first-run/`. The October numbers (net/rpc only) are in `results/`, and the checks repeated on 2026-12-23 are in `bench/results-2026-12-23/`.
 
 | Measurement | gRPC (default) | net/rpc (`-transport tcp`) |
 |---|---|---|
@@ -36,11 +37,11 @@ Measured on 2026-11-19 on one Apple M-series Mac: five node containers and the l
 | Other checks | Result |
 |---|---|
 | Fault-injection harness over gRPC, 300 seeded runs (2026-11-19) | 3.69 million client operations (131 with unknown outcome), 1,604 elections, 13,738 snapshots restored, 4.85 million Raft messages through gRPC; every history linearizable, no safety violation |
-| Fault-injection harness, in-process delivery, 300 seeded runs (2026-10-20) | 10.4 million client operations, 1,567 elections, 44,196 snapshot installs; every history linearizable, no safety violation |
-| Memory per node after 5.6 million writes (2026-10-20) | 58 to 89 MB (1.2 GB before log compaction was added) |
+| Fault-injection harness, in-process delivery, 300 seeded runs (2026-12-23) | 12.9 million client operations (107 with unknown outcome), 1,605 elections, 54,792 snapshots restored; every history linearizable, no safety violation |
+| Resident memory per node, sampled every 10 s during 60 s of writes, five plain processes on macOS (2026-12-23) | 82 to 158 MB, with no upward trend after the first 30 s |
 | Mutation test, 7 planted Raft bugs | harness alone catches 4 or 5 of 7 depending on the run; harness plus rule tests catch 7 of 7 (`results/mutation.txt`) |
 
-A write counts once the leader has it on a majority of disks and has applied it. Inside the VM an fsync may return before the data reaches the Mac's physical disk. With a real fsync on macOS (F_FULLFSYNC), the same five nodes run as plain processes sustained 11,838 writes/s (see Limitations).
+A write counts once the leader has it on a majority of disks and has applied it. Inside the VM an fsync may return before the data reaches the Mac's physical disk. With a real fsync on macOS (F_FULLFSYNC), the same five nodes run as plain processes sustained 10,866 writes/s (see Limitations).
 
 Every slow run had an election in it. Without one, gRPC ran at 82,619 and 82,950 writes/s and net/rpc at 87,696 (one run). net/rpc was slightly ahead on throughput and on p50 latency in all three 256-client runs (2.5 to 2.6 ms against 2.7 ms), but three runs per transport are too few to call a difference this small, and the gap between two runs of one transport is larger.
 
@@ -88,7 +89,7 @@ The partition harness passed the finished Raft core on its first runs. The bugs 
 
 1. Followers acknowledged entries they had not synced. A follower that already held an entry (written while it was leader, never synced) replied success without an fsync, so the leader could count a replica that a crash would erase. Found in review before the first test run.
 2. Election storms after a restart. After all nodes restarted with millions of entries, the new leader committed the whole backlog at once and the apply loop copied it while holding the node lock. Heartbeats stalled past the election timeout and leadership changed repeatedly (the term rose from 7 to 12 within a few seconds). Fixed by applying in batches of 1,024.
-3. Elections under sustained load. Without log compaction, each node held every entry in memory, 1.2 GB per node after a few million writes. The likely cause of the stalls is that growing that slice copied hundreds of megabytes under the node lock, but this was not measured directly. A benchmark run saw 4 elections in 20 seconds and a 2.2 s worst-case write. Fixed by snapshots and a segmented WAL. The same runs now show 0 elections.
+3. Elections under sustained load. Without log compaction, each node held every entry in memory, 1.2 GB per node after a few million writes. The likely cause of the stalls is that growing that slice copied hundreds of megabytes under the node lock, but this was not measured directly. A benchmark run saw 4 elections in 20 seconds and a 2.2 s worst-case write (watched during development, output not saved). Fixed by snapshots and a segmented WAL. The three October runs after the fix had 0 elections (`results/`). Some of the November runs had elections again, for a cause not yet traced (see Results).
 4. A slow fsync could trigger an election. A follower reset its election timer before syncing, so a sync longer than the timeout made it campaign against a live leader as soon as the sync finished. Fixed by restarting the timer after the sync.
 
 The harness itself was too weak at first: it caught 3 of the 7 planted bugs. Adding vote and leader-completeness checks, crash-and-reboot faults, slow links, and small replication batches raised that to 4 or 5, and the three rule tests cover the rest.
@@ -98,4 +99,4 @@ The harness itself was too weak at first: it caught 3 of the 7 planted bugs. Add
 - Membership is fixed at startup; there is no joint-consensus reconfiguration.
 - Snapshots are sent in one RPC, not in chunks, which is fine for the benchmark's 100,000 keys but not for large state.
 - Reads go through the log. ReadIndex or leader leases would make them cheaper.
-- The Docker numbers come from one machine, so network latency between nodes is far below a real deployment's. The disk is the VM's virtual disk, and an fsync inside the VM may return before the data reaches the Mac's physical disk. For a conservative number: the same five nodes run as plain processes on macOS, where Go's fsync forces data to the physical disk (F_FULLFSYNC), sustained 11,838 acknowledged writes/s with 256 clients (p50 21 ms, p99 32 ms) in an 8-second run.
+- The Docker numbers come from one machine, so network latency between nodes is far below a real deployment's. The disk is the VM's virtual disk, and an fsync inside the VM may return before the data reaches the Mac's physical disk. For a conservative number: the same five nodes run as plain processes on macOS, where Go's fsync forces data to the physical disk (F_FULLFSYNC), sustained 10,866 acknowledged writes/s with 256 clients (p50 20 ms, p99 107 ms) over 60 s, on a Mac that was also running other work (`scripts/native_bench.sh`, 2026-12-23).

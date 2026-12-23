@@ -6,7 +6,7 @@ T=$1; OUT=$(cd "$2" && pwd); TRIALS=${3:-30}
 export RAFT_TRANSPORT=$T
 # Record every container not in this cluster before each step, so the output shows whether the VM was shared.
 others() {
-  echo "$(date +%H:%M:%S) $1: $(docker ps --format '{{.Names}}' | grep -v '^raft-kv-' | tr '\n' ' ')| $(docker stats --no-stream --format '{{.Name}} cpu {{.CPUPerc}} mem {{.MemUsage}}' $(docker ps -q --filter name=e2x2-pg) 2>/dev/null)" >> "$OUT/$T-other-containers.txt"
+  echo "$(date +%H:%M:%S) $1: $(docker ps --format '{{.Names}}' | grep -v '^raft-kv-' | tr '\n' ' ')| $(docker stats --no-stream --format '{{.Name}} cpu {{.CPUPerc}} mem {{.MemUsage}}' | grep -v '^raft-kv-' | tr '\n' ';')" >> "$OUT/$T-other-containers.txt"
 }
 docker compose up -d --force-recreate node1 node2 node3 node4 node5 >/dev/null 2>&1
 sleep 3

@@ -24,7 +24,11 @@ import (
 //
 // Faults stay in the simulated network either way, so every test schedule runs
 // unchanged on both wires.
-var Wire = os.Getenv("RAFTKV_WIRE")
+//
+// It is read inside each test, not in a package variable: go test only tracks
+// environment variables read while tests run, and would otherwise answer a
+// RAFTKV_WIRE=grpc run with the cached result of an in-process one.
+func Wire() string { return os.Getenv("RAFTKV_WIRE") }
 
 // GRPCCalls counts messages delivered over gRPC, so a run can show it used the wire.
 var GRPCCalls atomic.Int64

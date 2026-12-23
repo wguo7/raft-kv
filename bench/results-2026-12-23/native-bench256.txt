@@ -1,0 +1,1 @@
+clients=256 writes=651702 errors=0 new_terms=0 in 60.0s: 10866 writes/s, p50 20.11 ms, p99 107.11 ms, max 252.05 ms

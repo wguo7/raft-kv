@@ -43,7 +43,7 @@ func TestJepsen(t *testing.T) {
 		})
 	}
 	t.Cleanup(func() {
-		wire := Wire
+		wire := Wire()
 		if wire == "" {
 			wire = "direct"
 		}

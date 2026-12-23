@@ -1,0 +1,7 @@
+10s, resident MB per node: 109 89 85 87 86 
+20s, resident MB per node: 135 123 111 121 120 
+30s, resident MB per node: 158 132 114 129 142 
+40s, resident MB per node: 103 111 84 82 100 
+50s, resident MB per node: 151 131 113 116 123 
+60s, resident MB per node: 118 127 118 113 129 
+70s, resident MB per node: 117 126 107 112 129 
