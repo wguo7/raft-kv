@@ -1,0 +1,13 @@
+# Terminal output of the 2026-10-20 run, copied into the repository on 2026-12-23. It was not saved to a file at the time.
+# Docker, net/rpc, before snapshots were added. Three 256-client runs and one 16-client run on a fresh cluster,
+# then docker stats and node 1's status.
+clients=256 writes=1738895 errors=0 new_terms=0 in 20.0s: 86933 writes/s, p50 2.58 ms, p99 7.69 ms, max 90.62 ms
+clients=256 writes=1392656 errors=0 new_terms=0 in 20.0s: 69638 writes/s, p50 3.06 ms, p99 10.47 ms, max 186.61 ms
+clients=256 writes=918439 errors=0 new_terms=4 in 20.0s: 45922 writes/s, p50 4.07 ms, p99 17.92 ms, max 2193.60 ms
+clients=16 writes=22757 errors=0 new_terms=1 in 10.0s: 2274 writes/s, p50 1.31 ms, p99 39.53 ms, max 687.97 ms
+raft-kv-node1-1 0.91% 1.157GiB / 13.62GiB
+raft-kv-node5-1 0.77% 1.194GiB / 13.62GiB
+raft-kv-node4-1 1.13% 1.348GiB / 13.62GiB
+raft-kv-node3-1 0.81% 1.159GiB / 13.62GiB
+raft-kv-node2-1 0.83% 1.273GiB / 13.62GiB
+{"commit":4741498,"id":1,"is_leader":false,"last_index":4741498,"leader":4,"leader_http":"node4:8080","role":"follower","term":7}

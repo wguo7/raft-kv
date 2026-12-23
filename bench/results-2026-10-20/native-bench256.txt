@@ -1,0 +1,4 @@
+# Terminal output of the 2026-10-20 run, copied into the repository on 2026-12-23. It was not saved to a file at the time.
+# Five nodes as plain processes on macOS, before snapshots were added. kvbench -clients 256 -duration 8s -warmup 2s
+# Host load was not recorded.
+clients=256 writes=94772 errors=0 in 8.0s: 11838 writes/s, p50 21.15 ms, p99 32.26 ms, max 42.48 ms

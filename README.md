@@ -24,7 +24,7 @@ scripts/native_bench.sh OUTDIR                              # five plain process
 
 ## Results
 
-Measured on 2026-11-19 on one Apple M-series Mac: five node containers and the load generator in a 6-CPU Linux VM (colima, a Docker runtime for macOS), each node with its WAL on its own Docker volume. The gRPC and net/rpc runs ran back to back on the same cluster with `scripts/bench.sh`, 14:46 to 14:52. The only other container on the VM was an idle PostgreSQL database (0.00 to 0.16% CPU, logged before every step in `*-other-containers.txt`). The Mac's 1-minute load average was 5.8 to 7.1 on 12 cores (VM load was not recorded). Raw output is in `bench/results-2026-11-19/`. The failover medians are computed from the per-trial times in `*-failover.json`; the printed summaries in `*-failover.txt` came from a version of the tool that reported the upper of the two middle values (238 and 229 ms), since fixed. An earlier run that afternoon, with the same database container present, is in `bench/results-2026-11-19/shared-vm-first-run/`. The October numbers (net/rpc only) are in `results/`, and the checks repeated on 2026-12-23 are in `bench/results-2026-12-23/`.
+Measured on 2026-11-19 on one Apple M-series Mac: five node containers and the load generator in a 6-CPU Linux VM (colima, a Docker runtime for macOS), each node with its WAL on its own Docker volume. The gRPC and net/rpc runs ran back to back on the same cluster with `scripts/bench.sh`, 14:46 to 14:52. The only other container on the VM was an idle PostgreSQL database (0.00 to 0.16% CPU, logged before every step in `*-other-containers.txt`). The Mac's 1-minute load average was 5.8 to 7.1 on 12 cores (VM load was not recorded). Raw output is in `bench/results-2026-11-19/`. The failover medians are computed from the per-trial times in `*-failover.json`; the printed summaries in `*-failover.txt` came from a version of the tool that reported the upper of the two middle values (238 and 229 ms), since fixed. An earlier run that afternoon, with the same database container present, is in `bench/results-2026-11-19/shared-vm-first-run/`. Runs from October and December are compared further down.
 
 | Measurement | gRPC (default) | net/rpc (`-transport tcp`) |
 |---|---|---|
@@ -37,15 +37,31 @@ Measured on 2026-11-19 on one Apple M-series Mac: five node containers and the l
 | Other checks | Result |
 |---|---|
 | Fault-injection harness over gRPC, 300 seeded runs (2026-11-19) | 3.69 million client operations (131 with unknown outcome), 1,604 elections, 13,738 snapshots restored, 4.85 million Raft messages through gRPC; every history linearizable, no safety violation |
-| Fault-injection harness, in-process delivery, 300 seeded runs (2026-12-23) | 12.9 million client operations (107 with unknown outcome), 1,605 elections, 54,792 snapshots restored; every history linearizable, no safety violation |
-| Resident memory per node, sampled every 10 s during 60 s of writes, five plain processes on macOS (2026-12-23) | 82 to 158 MB, with no upward trend after the first 30 s |
+| Fault-injection harness, in-process delivery, 300 seeded runs (2026-10-20) | 10.4 million client operations (117 with unknown outcome), 1,567 elections, 44,196 snapshots restored; every history linearizable, no safety violation |
+| The same harness, repeated (2026-12-23) | 12.9 million client operations (107 with unknown outcome), 1,605 elections, 54,792 snapshots restored; every history linearizable, no safety violation |
 | Mutation test, 7 planted Raft bugs | harness alone catches 4 or 5 of 7 depending on the run; harness plus rule tests catch 7 of 7 (`results/mutation.txt`) |
 
-A write counts once the leader has it on a majority of disks and has applied it. Inside the VM an fsync may return before the data reaches the Mac's physical disk. With a real fsync on macOS (F_FULLFSYNC), the same five nodes run as plain processes sustained 10,866 writes/s (see Limitations).
+A write counts once the leader has it on a majority of disks and has applied it. Inside the VM an fsync may return before the data reaches the Mac's physical disk. With a real fsync on macOS (F_FULLFSYNC), the same five nodes run as plain processes sustained 11,838 writes/s in October and 10,866 in December (next table).
 
 Every slow run had an election in it. Without one, gRPC ran at 82,619 and 82,950 writes/s and net/rpc at 87,696 (one run). net/rpc was slightly ahead on throughput and on p50 latency in all three 256-client runs (2.5 to 2.6 ms against 2.7 ms), but three runs per transport are too few to call a difference this small, and the gap between two runs of one transport is larger.
 
 The elections happened with no fault injected: 9 across the 8 write runs, in the first run on both transports, in both 16-client runs, and in one later net/rpc run. Their cause has not been traced. Each first run began about 3 seconds after the cluster started, so those may be the cluster still settling; the script does not yet wait for a stable leader before measuring. The others may be a node stalled past the 150 ms election timeout by the busy host. Both are guesses, not measurements. Failover time is dominated by that election timeout, 150 to 300 ms, the range the Raft paper suggests. Lowering it shortens failover at the cost of more spurious elections on a loaded host.
+
+### Runs on other dates
+
+| Measurement | Date and setup | Result |
+|---|---|---|
+| Write throughput, 256 clients, three 20 s runs | 2026-10-20, Docker, net/rpc | 93,148, 84,412 and 67,083 writes/s, no elections |
+| Leader killed, 30 trials: kill to first committed write | 2026-10-20, Docker, net/rpc | median 252 ms (the tool printed 253, the upper of the two middle values), p90 295 ms; 27 of 30 under 300 ms |
+| Memory per node before snapshots were added | 2026-10-20, Docker, read after 4.7 million log entries | 1.16 to 1.35 GiB |
+| Memory per node with snapshots | 2026-10-20, Docker, read once right after about 5.6 million writes | 58 to 89 MiB |
+| Memory per node with snapshots | 2026-12-23, plain macOS processes, sampled every 10 s during 60 s of writes | 82 to 158 MiB, no upward trend after the first 30 s |
+| Writes with every fsync forced to the physical disk, 256 clients | 2026-10-20, plain macOS processes, 8 s, before snapshots were added, host load not recorded | 11,838 writes/s, p50 21 ms, p99 32 ms |
+| Writes with every fsync forced to the physical disk, 256 clients | 2026-12-23, plain macOS processes, 60 s, with snapshots, host load average 8.0 | 10,866 writes/s, p50 20 ms, p99 107 ms |
+
+The two memory readings with snapshots are not directly comparable. October's is `docker stats` once the load had stopped, and December's is each process's resident memory while it was writing. The two forced-fsync runs differ in length, code version and probably host load, so the gap between them has no single known cause.
+
+Output is in `results/`, `bench/results-2026-10-20/` and `bench/results-2026-12-23/`. The October memory, forced-fsync and in-process harness figures were not saved to files at the time. `bench/results-2026-10-20/` holds their terminal output, copied into the repository on 2026-12-23. `scripts/native_bench.sh` reruns the December measurements.
 
 ## Design
 
@@ -89,7 +105,7 @@ The partition harness passed the finished Raft core on its first runs. The bugs 
 
 1. Followers acknowledged entries they had not synced. A follower that already held an entry (written while it was leader, never synced) replied success without an fsync, so the leader could count a replica that a crash would erase. Found in review before the first test run.
 2. Election storms after a restart. After all nodes restarted with millions of entries, the new leader committed the whole backlog at once and the apply loop copied it while holding the node lock. Heartbeats stalled past the election timeout and leadership changed repeatedly (the term rose from 7 to 12 within a few seconds). Fixed by applying in batches of 1,024.
-3. Elections under sustained load. Without log compaction, each node held every entry in memory, 1.2 GB per node after a few million writes. The likely cause of the stalls is that growing that slice copied hundreds of megabytes under the node lock, but this was not measured directly. A benchmark run saw 4 elections in 20 seconds and a 2.2 s worst-case write (watched during development, output not saved). Fixed by snapshots and a segmented WAL. The three October runs after the fix had 0 elections (`results/`). Some of the November runs had elections again, for a cause not yet traced (see Results).
+3. Elections under sustained load. Without log compaction, each node held every entry in memory, about 1.2 GiB per node after a few million writes. The likely cause of the stalls is that growing that slice copied hundreds of megabytes under the node lock, but this was not measured directly. A benchmark run saw 4 elections in 20 seconds and a 2.2 s worst-case write (`bench/results-2026-10-20/before-snapshots.txt`). Fixed by snapshots and a segmented WAL. The three October runs after the fix had 0 elections (`results/`). Some of the November runs had elections again, for a cause not yet traced (see Results).
 4. A slow fsync could trigger an election. A follower reset its election timer before syncing, so a sync longer than the timeout made it campaign against a live leader as soon as the sync finished. Fixed by restarting the timer after the sync.
 
 The harness itself was too weak at first: it caught 3 of the 7 planted bugs. Adding vote and leader-completeness checks, crash-and-reboot faults, slow links, and small replication batches raised that to 4 or 5, and the three rule tests cover the rest.
@@ -99,4 +115,4 @@ The harness itself was too weak at first: it caught 3 of the 7 planted bugs. Add
 - Membership is fixed at startup; there is no joint-consensus reconfiguration.
 - Snapshots are sent in one RPC, not in chunks, which is fine for the benchmark's 100,000 keys but not for large state.
 - Reads go through the log. ReadIndex or leader leases would make them cheaper.
-- The Docker numbers come from one machine, so network latency between nodes is far below a real deployment's. The disk is the VM's virtual disk, and an fsync inside the VM may return before the data reaches the Mac's physical disk. For a conservative number: the same five nodes run as plain processes on macOS, where Go's fsync forces data to the physical disk (F_FULLFSYNC), sustained 10,866 acknowledged writes/s with 256 clients (p50 20 ms, p99 107 ms) over 60 s, on a Mac that was also running other work (`scripts/native_bench.sh`, 2026-12-23).
+- The Docker numbers come from one machine, so network latency between nodes is far below a real deployment's. The disk is the VM's virtual disk, and an fsync inside the VM may return before the data reaches the Mac's physical disk. For a conservative number, use the runs as plain macOS processes, where Go's fsync forces data to the physical disk (F_FULLFSYNC): 11,838 and 10,866 acknowledged writes/s with 256 clients.

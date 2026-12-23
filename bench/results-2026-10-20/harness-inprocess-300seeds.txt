@@ -1,0 +1,3 @@
+# Terminal output of the 2026-10-20 run, copied into the repository on 2026-12-23. It was not saved to a file at the time.
+# Fault-injection harness, in-process delivery, 300 seeds.
+jepsen_test.go:46: 300 runs, 10363426 client ops (117 with unknown outcome), 1567 elections, 44196 snapshots restored

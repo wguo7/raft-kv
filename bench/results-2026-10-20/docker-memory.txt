@@ -1,0 +1,10 @@
+# Terminal output of the 2026-10-20 run, copied into the repository on 2026-12-23. It was not saved to a file at the time.
+# Docker, net/rpc, with snapshots. The three write runs saved in results/throughput-256-run*.json, then docker stats once, right after the last run.
+clients=256 writes=1862455 errors=0 new_terms=0 in 20.0s: 93148 writes/s, p50 2.35 ms, p99 6.77 ms, max 65.36 ms
+clients=256 writes=1688145 errors=0 new_terms=0 in 20.0s: 84412 writes/s, p50 2.57 ms, p99 7.85 ms, max 87.70 ms
+clients=256 writes=1341486 errors=0 new_terms=0 in 20.0s: 67083 writes/s, p50 3.34 ms, p99 9.03 ms, max 72.34 ms
+raft-kv-node2-1 65.36MiB / 13.62GiB
+raft-kv-node3-1 72.53MiB / 13.62GiB
+raft-kv-node1-1 77.5MiB / 13.62GiB
+raft-kv-node4-1 89.03MiB / 13.62GiB
+raft-kv-node5-1 57.89MiB / 13.62GiB
