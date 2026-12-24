@@ -877,20 +877,29 @@ func (n *Node) HandleInstallSnapshot(args *InstallSnapshotArgs) (*InstallSnapsho
 	if idx <= n.commitIndex {
 		return reply, nil // we already have everything it covers
 	}
-	if err := n.cfg.Storage.SaveSnapshot(idx, args.LastIncludedTerm, args.Data); err != nil {
-		return nil, err
-	}
-	if idx <= n.lastIndex() && n.termAt(idx) == args.LastIncludedTerm {
-		// Our log agrees through idx: keep what follows.
-		n.compact(idx, args.LastIncludedTerm)
-	} else {
-		// Our log conflicts with or ends before the snapshot: discard it.
+	agrees := idx <= n.lastIndex() && n.termAt(idx) == args.LastIncludedTerm
+	if !agrees && idx < n.lastIndex() {
+		// Our entry at idx conflicts with a committed one, so nothing after it
+		// can be committed. Drop that suffix durably before saving the
+		// snapshot: a crash between the two writes in the other order would
+		// reload the snapshot with the stale suffix still attached.
 		if err := n.cfg.Storage.TruncateFrom(idx + 1); err != nil {
 			return nil, err
 		}
 		if err := n.cfg.Storage.Sync(); err != nil {
 			return nil, err
 		}
+		k := idx - n.snapIndex() + 1
+		n.log = n.log[:k:k]
+		n.durableIndex = n.lastIndex()
+	}
+	if err := n.cfg.Storage.SaveSnapshot(idx, args.LastIncludedTerm, args.Data); err != nil {
+		return nil, err
+	}
+	if agrees {
+		n.compact(idx, args.LastIncludedTerm) // keep what follows
+	} else {
+		// Our log conflicts with or ends before the snapshot: discard it.
 		n.log = make([]Entry, 1, 1024)
 		n.log[0] = Entry{Index: idx, Term: args.LastIncludedTerm}
 	}

@@ -1,0 +1,7 @@
+# scripts/native_bench.sh, 20 s, 256 clients: code before (commit 13649b0) and after the snapshot fixes, interleaved, 2026-12-23
+run 1 before clients=256 writes=215585 errors=0 new_terms=0 in 20.0s: 10790 writes/s, p50 23.23 ms, p99 36.62 ms, max 143.10 ms
+run 1 after  clients=256 writes=221522 errors=0 new_terms=0 in 20.0s: 11091 writes/s, p50 22.98 ms, p99 38.43 ms, max 131.35 ms
+run 2 before clients=256 writes=210706 errors=0 new_terms=0 in 20.0s: 10550 writes/s, p50 23.67 ms, p99 40.76 ms, max 113.08 ms
+run 2 after  clients=256 writes=212311 errors=0 new_terms=0 in 20.0s: 10625 writes/s, p50 23.26 ms, p99 48.01 ms, max 200.93 ms
+run 3 before clients=256 writes=206998 errors=0 new_terms=0 in 20.0s: 10361 writes/s, p50 24.03 ms, p99 38.45 ms, max 176.57 ms
+run 3 after  clients=256 writes=209061 errors=0 new_terms=0 in 20.0s: 10456 writes/s, p50 23.71 ms, p99 42.63 ms, max 146.20 ms

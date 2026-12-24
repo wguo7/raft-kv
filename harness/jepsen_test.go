@@ -264,7 +264,8 @@ func runOnce(t *testing.T, seed int64, dur time.Duration) runResult {
 		porcupine.VisualizePath(kvModel, info, path)
 		t.Errorf("seed %d: history not linearizable (%d ops); faults: %v; see %s", seed, len(history), schedule, path)
 	case porcupine.Unknown:
-		t.Logf("seed %d: linearizability check timed out", seed)
+		// Not a violation, but not a verified history either.
+		t.Errorf("seed %d: linearizability check timed out (%d ops)", seed, len(history))
 	}
 	return runResult{ops: len(history), unknown: unknown, elections: c.Elections(), restored: c.SnapshotsRestored()}
 }

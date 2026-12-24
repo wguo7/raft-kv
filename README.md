@@ -37,8 +37,9 @@ Measured on 2026-11-19 on one Apple M-series Mac: five node containers and the l
 | Other checks | Result |
 |---|---|
 | Fault-injection harness over gRPC, 300 seeded runs (2026-11-19) | 3.69 million client operations (131 with unknown outcome), 1,604 elections, 13,738 snapshots restored, 4.85 million Raft messages through gRPC; every history linearizable, no safety violation |
-| Fault-injection harness, in-process delivery, 300 seeded runs (2026-10-20) | 10.4 million client operations (117 with unknown outcome), 1,567 elections, 44,196 snapshots restored; every history linearizable, no safety violation |
+| Fault-injection harness, in-process delivery, 300 seeded runs (2026-10-20) | 10.4 million client operations (117 with unknown outcome), 1,567 elections, 44,196 snapshots restored; no non-linearizable history and no safety violation reported |
 | The same harness, repeated (2026-12-23) | 12.9 million client operations (107 with unknown outcome), 1,605 elections, 54,792 snapshots restored; every history linearizable, no safety violation |
+| Both again after the snapshot fixes (2026-12-23; item 5 under Bugs found) | in-process: 14.6 million client operations (130 with unknown outcome), 1,624 elections, 59,053 snapshots restored; over gRPC: 3.01 million (106), 1,605 elections, 10,394 snapshots restored; every history linearizable, no safety violation |
 | Mutation test, 7 planted Raft bugs | harness alone catches 4 or 5 of 7 depending on the run; harness plus rule tests catch 7 of 7 (`results/mutation.txt`) |
 
 A write counts once the leader has it on a majority of disks and has applied it. Inside the VM an fsync may return before the data reaches the Mac's physical disk. With a real fsync on macOS (F_FULLFSYNC), the same five nodes run as plain processes sustained 11,838 writes/s in October and 10,866 in December (next table).
@@ -61,7 +62,9 @@ The elections happened with no fault injected: 9 across the 8 write runs, in the
 
 The two memory readings with snapshots are not directly comparable. October's is `docker stats` once the load had stopped, and December's is each process's resident memory while it was writing. The two forced-fsync runs differ in length, code version and probably host load, so the gap between them has no single known cause.
 
-Output is in `results/`, `bench/results-2026-10-20/` and `bench/results-2026-12-23/`. The October memory, forced-fsync and in-process harness figures were not saved to files at the time. `bench/results-2026-10-20/` holds their terminal output, copied into the repository on 2026-12-23. `scripts/native_bench.sh` reruns the December measurements.
+Output is in `results/`, `bench/results-2026-10-20/` and `bench/results-2026-12-23/`. The October memory, forced-fsync and in-process harness figures were not saved to files at the time. `bench/results-2026-10-20/` holds their terminal output, copied into the repository on 2026-12-23. `scripts/native_bench.sh` reruns the December measurements. The snapshot fixes came after every benchmark above. Three 20-second forced-fsync runs each of the code before and after them, interleaved, had medians of 10,550 and 10,625 writes/s (`bench/results-2026-12-23/snapshot-fix-bench.txt`).
+
+Until 2026-12-23 the harness logged a history the linearizability checker could not finish within 60 seconds instead of failing on it. The full logs of the November and December runs show no such case. Only the summary line of the October run was kept, so that run cannot be checked for it. The harness now fails on one.
 
 ## Design
 
@@ -69,7 +72,7 @@ The Raft core (`raft/`) does leader election with pre-vote, so a node that was p
 
 For durability and throughput, the leader appends proposals to its write-ahead log without syncing and a single flusher goroutine syncs them in batches (group commit); the leader counts itself toward a commit majority only up to what it has synced. Followers sync before acknowledging. Term and vote are written atomically (temp file, fsync, rename, directory fsync) before any reply that depends on them. Each WAL record carries a CRC32, and a torn record at the tail is cut off on restart.
 
-The KV layer snapshots its map and client-session table every 100,000 entries. The node then starts a new WAL segment and deletes segments the snapshot covers. A follower that has fallen behind the leader's snapshot receives it through InstallSnapshot.
+The KV layer snapshots its map and client-session table every 100,000 entries. The node then starts a new WAL segment and deletes the oldest segments, up to the first with entries the snapshot does not cover. A follower that has fallen behind the leader's snapshot receives it through InstallSnapshot.
 
 In the KV layer (`kv/`), every operation, reads included, goes through the log, so reads are linearizable without leases. Each client session carries a sequence number, and a retried command returns its first result instead of applying twice.
 
@@ -85,7 +88,7 @@ Why gRPC over net/rpc: the wire format is a schema in its own file that any lang
 
 ## Testing
 
-In the fault-injection harness (`harness/`), each run starts five nodes in one process on a simulated network and runs six clients doing gets, puts and appends on three keys. Meanwhile a nemesis (Jepsen's term for the fault injector) picks faults from a seed: random partitions, isolating the leader, leaving the leader with one follower, a bridge topology, one-way links, crashes that lose unsynced writes, crash-and-reboot mid-election, 10% message loss and delays near the heartbeat interval. Batch size and snapshot interval also vary per seed. After the faults the network heals and every node restarts. The harness then checks:
+In the fault-injection harness (`harness/`), each run starts five nodes in one process on a simulated network and runs six clients doing gets, puts and appends on three keys. Meanwhile a nemesis (Jepsen's term for the fault injector) picks faults from a seed: random partitions, isolating the leader, leaving the leader with one follower, a bridge topology, one-way links, crashes that lose unsynced writes, crash-and-reboot mid-election, 10% message loss and delays near the heartbeat interval. Batch size and snapshot interval also vary per seed. After the faults the network heals and every node that is down restarts. The harness then checks:
 
 - the client history is linearizable (checked per key with Porcupine, a linearizability checker, where an operation whose outcome the client never learned may take effect at any later time),
 - no two nodes lead the same term, and no node votes twice in a term,
@@ -97,16 +100,19 @@ The network is simulated in-process, not a real one cut with iptables as Jepsen 
 
 The rule tests (`raft/rules_test.go`) are three deterministic tests for rules whose violations need timing too precise for random faults to hit reliably: a vote survives a crash, a leader never commits an earlier-term entry by counting replicas (Raft paper, figure 8), and a follower commits only the prefix the leader's RPC vouched for.
 
+The harness keeps each node's log in memory, so it does not exercise the files on disk. `raft/storage_crash_test.go` covers those: it stops a snapshot install after each storage write in turn and reloads the files, and it runs random appends, truncations, snapshots and restarts against a plain in-memory log.
+
 The mutation test (`scripts/mutation_test.py`) reintroduces seven classic Raft bugs one at a time into a scratch copy and reports which test layer catches each.
 
 ## Bugs found while building it
 
-The partition harness passed the finished Raft core on its first runs. The bugs below came from code review and from running the Docker benchmark.
+The partition harness passed the finished Raft core on its first runs. The first four bugs below came from code review and from running the Docker benchmark, and the fifth from a review on 2026-12-23.
 
 1. Followers acknowledged entries they had not synced. A follower that already held an entry (written while it was leader, never synced) replied success without an fsync, so the leader could count a replica that a crash would erase. Found in review before the first test run.
 2. Election storms after a restart. After all nodes restarted with millions of entries, the new leader committed the whole backlog at once and the apply loop copied it while holding the node lock. Heartbeats stalled past the election timeout and leadership changed repeatedly (the term rose from 7 to 12 within a few seconds). Fixed by applying in batches of 1,024.
 3. Elections under sustained load. Without log compaction, each node held every entry in memory, about 1.2 GiB per node after a few million writes. The likely cause of the stalls is that growing that slice copied hundreds of megabytes under the node lock, but this was not measured directly. A benchmark run saw 4 elections in 20 seconds and a 2.2 s worst-case write (`bench/results-2026-10-20/before-snapshots.txt`). Fixed by snapshots and a segmented WAL. The three October runs after the fix had 0 elections (`results/`). Some of the November runs had elections again, for a cause not yet traced (see Results).
 4. A slow fsync could trigger an election. A follower reset its election timer before syncing, so a sync longer than the timeout made it campaign against a live leader as soon as the sync finished. Fixed by restarting the timer after the sync.
+5. Overwritten entries could return after a restart, in two ways. Installing a snapshot saved it before cutting off the follower's conflicting log, so a crash between the two writes reloaded the snapshot with the stale entries after it. Separately, saving a snapshot deleted every WAL segment it fully covered, including one that recorded a truncation, while an older segment still held the truncated entries. The harness missed both because its storage is in memory. Fixed by truncating first and by deleting segments strictly oldest first, with tests that fail on the old code (`raft/storage_crash_test.go`).
 
 The harness itself was too weak at first: it caught 3 of the 7 planted bugs. Adding vote and leader-completeness checks, crash-and-reboot faults, slow links, and small replication batches raised that to 4 or 5, and the three rule tests cover the rest.
 

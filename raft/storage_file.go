@@ -20,8 +20,8 @@ import (
 //	wal-NNNNNNNN     write-ahead log segments, append-only
 //
 // Each WAL record carries a CRC32; on load a torn or corrupt tail of the last
-// segment is cut off. Saving a snapshot starts a new segment and deletes
-// segments whose entries are all covered by the snapshot.
+// segment is cut off. Saving a snapshot starts a new segment and deletes the
+// oldest segments, up to the first with entries the snapshot does not cover.
 //
 // Record layout: crc u32 | kind u8 | index u64 | term u64 | len u32 | data
 type FileStorage struct {
@@ -281,16 +281,23 @@ func (s *FileStorage) SaveSnapshot(index, term uint64, data []byte) error {
 	if err := syncDir(s.dir); err != nil {
 		return err
 	}
-	// Delete sealed segments the snapshot fully covers.
-	kept := s.segs[:0]
-	for i, sg := range s.segs {
-		if i < len(s.segs)-1 && sg.maxIndex <= index {
-			os.Remove(s.segPath(sg.seq))
-			continue
+	// Delete sealed segments the snapshot fully covers, oldest first, stopping
+	// at the first one still needed. A later segment may record the truncation
+	// of entries in that one, so it has to stay even if its own entries are
+	// all covered.
+	for removed := 0; len(s.segs) > 1 && s.segs[0].maxIndex <= index; removed++ {
+		if removed > 0 {
+			// Keep the order on disk too: a power loss must not undo the
+			// previous removal and keep this one.
+			if err := syncDir(s.dir); err != nil {
+				return err
+			}
 		}
-		kept = append(kept, sg)
+		if os.Remove(s.segPath(s.segs[0].seq)) != nil {
+			break // the segment is only redundant; the next snapshot retries
+		}
+		s.segs = s.segs[1:]
 	}
-	s.segs = kept
 	return nil
 }
 

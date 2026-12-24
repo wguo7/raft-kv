@@ -26,7 +26,7 @@ func (silentTransport) InstallSnapshot(ctx context.Context, _ int, _ *InstallSna
 
 // quietNode starts node 1 of {1,2,3} with timeouts long enough that it never
 // campaigns during the test.
-func quietNode(t *testing.T, st *MemStorage) *Node {
+func quietNode(t *testing.T, st Storage) *Node {
 	t.Helper()
 	n, err := New(Config{
 		ID: 1, Peers: []int{1, 2, 3},
