@@ -104,6 +104,8 @@ The harness keeps each node's log in memory, so it does not exercise the files o
 
 The mutation test (`scripts/mutation_test.py`) reintroduces seven classic Raft bugs one at a time into a scratch copy and reports which test layer catches each.
 
+`.github/workflows/ci.yml` runs all of the tests on Linux on every push, the harness once in process and once over gRPC (10 seeds each), and the race detector on everything but the harness.
+
 ## Bugs found while building it
 
 The partition harness passed the finished Raft core on its first runs. The first four bugs below came from code review and from running the Docker benchmark, and the fifth from a review on 2026-12-23.

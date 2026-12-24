@@ -1,0 +1,22 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: test -z "$(gofmt -l .)" && go vet ./...
+      # Unit, rule and storage tests, and 10 seeds of the fault-injection harness.
+      - run: go test -count=1 ./...
+      - name: The harness again, with every message sent through gRPC
+        run: RAFTKV_WIRE=grpc go test -count=1 ./harness
+      - name: Race detector on everything but the harness
+        run: go test -race -count=1 ./raft ./kv ./transport
